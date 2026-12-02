@@ -1,0 +1,94 @@
+{
+  "_about": "Everything production-specific for make_overlap_friends.py and build_combined.py. Keys starting with '_' are comments. The merge copies this whole file into its manifest, so build_combined.py always uses the settings the merge ran with.",
+
+  "_gumple_samples": "Gumple: regex on the FILE basename -> sample. SPINE: regex on the TREE name -> sample. Entries are only matched within the same sample.",
+  "gumple_samples": [
+    ["^SBNDMCCV_", "SBND_MC"], ["^SBND_SpringBNBOffData", "SBND_OFFBEAM"], ["^SBND_SpringLowEMC", "SBND_DIRT"],
+    ["^ICARUSRun2_SpringMCOverlay", "ICARUS2_MC"], ["^ICARUS_SpringRun2BNBOff", "ICARUS2_OFFBEAM"], ["^ICARUSRun2_Spring_Overlay_Dirt", "ICARUS2_DIRT"],
+    ["^ICARUSRun4_SpringMCOverlay", "ICARUS4_MC"], ["^ICARUS_SpringRun4BNBOff", "ICARUS4_OFFBEAM"], ["^ICARUSRun4_Spring_Overlay_Dirt", "ICARUS4_DIRT"]
+  ],
+  "spine_samples": [
+    ["^events/sbnd_large/", "SBND_MC"], ["^events/sbnd_offbeam/", "SBND_OFFBEAM"], ["^events/sbnd_dirt/", "SBND_DIRT"],
+    ["^events/icarus_run2/", "ICARUS2_MC"], ["^events/icarus_offbeam_run2/", "ICARUS2_OFFBEAM"], ["^events/icarus_dirt_run2/", "ICARUS2_DIRT"],
+    ["^events/icarus_run4/", "ICARUS4_MC"], ["^events/icarus_offbeam_run4/", "ICARUS4_OFFBEAM"], ["^events/icarus_dirt_run4/", "ICARUS4_DIRT"]
+  ],
+
+  "_channels": "Channel name (third field of a subchannel name, nu_<det>_<channel>_<sub>) -> bit in ovl_gump / ovl_spine.",
+  "gumple_channels": {"numu1p": 1, "numuMP": 2},
+  "spine_channels": {"ccqelike": 1, "nproton": 2},
+
+  "_branches": "Candidate branch names, first match wins (--gumple-keys/--spine-keys and --gumple-vtx/--spine-vtx override).",
+  "key_branches": {
+    "run": ["run", "Run", "run_number", "runNumber", "fRun"],
+    "subrun": ["subrun", "Subrun", "SubRun", "subRun", "sub_run", "fSubrun"],
+    "event": ["event", "Event", "evt", "Evt", "event_number", "eventNumber", "fEvent"]
+  },
+  "vertex_branches": [
+    ["reco_vertex_x", "reco_vertex_y", "reco_vertex_z"], ["reco_vtx_x", "reco_vtx_y", "reco_vtx_z"],
+    ["reco_nu_vtx_x", "reco_nu_vtx_y", "reco_nu_vtx_z"], ["nu_vtx_x", "nu_vtx_y", "nu_vtx_z"],
+    ["slc_vtx_x", "slc_vtx_y", "slc_vtx_z"], ["vtx_x", "vtx_y", "vtx_z"], ["vertex_x", "vertex_y", "vertex_z"]
+  ],
+  "true_energy_branches": ["nu_E", "true_neutrino_energy", "true_nu_E", "true_nu_energy", "true_energy", "true_E"],
+
+  "_weight_trees": "Friends whose name contains one of these hold systematic weights (fakedata = reBruce).",
+  "weight_trees": ["multisigma", "multisim", "fakedata"],
+
+  "_spine_fakedata": "Where SPINE keeps <tree>_fakedataTree when the MCFile's own file lacks it: {dir} = the file's directory, {prefix} = its name before _cvrw/_cvmc/_dirt/_data. null = do not look.",
+  "spine_fakedata": "{dir}/{prefix}_fakedata_slim.root",
+
+  "build_combined": {
+    "_no_systematics_samples": "Samples (names from gumple_samples / spine_samples) whose MCFiles get incl_systematics=\"false\": they enter the prediction but no weight systematic (flux, xsec, G4, reBruce) varies them, and PROfit needs no weight branch in their files. Gumple's dirt has no weight systematics at all; listing SPINE's dirt here treats it the same way. Empty list = each analysis's own choice.",
+    "no_systematics_samples": ["SBND_DIRT", "ICARUS2_DIRT", "ICARUS4_DIRT"],
+
+    "_cross_rho": "Correlation between the two analyses' versions of one physical uncertainty (1.0 makes the prior singular).",
+    "cross_rho": 0.99,
+
+    "_extra_bins": "Gumple channels get var2 = true E (the binning of the shared xsec splines) and var3 = 1D reco E, because PROfit needs the same number of variables in every channel.",
+    "gumple_true_energy_bins": {"min": 0.3, "max": 3.0, "nbins": 20},
+    "gumple_reco_edges": {
+      "numu1p": "0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.5",
+      "numuMP": "0.3 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.05 1.10 1.25 1.5"
+    },
+
+    "_subchannels": "apply_to_subchannel patterns of each analysis's flux/xsec systematics; a shared knob gets both.",
+    "gumple_xsec_subchannels": "numu.*_cv.*",
+    "spine_xsec_subchannels": "_(target|othercc|nuecc|nc)$",
+
+    "_spine_detectors": "SPINE detector/POT systematics apply_to '_<det>_'; restricted to SPINE's own channels so they never reach Gumple subchannels.",
+    "spine_detectors": ["SBND", "ICARUS"],
+    "_spine_norm_rewrites": "Literal replacements in SPINE norm entries, for the same reason.",
+    "spine_norm_rewrites": [[">.*SBND_.*cos:0.30<", ">nu_SBND_(ccqelike|nproton)_cos:0.30<"]],
+
+    "_correlation_overrides": "(knob, knob, rho): replaces (or adds) a correlation of the input XMLs before the cross pairs are applied.",
+    "correlation_overrides": [
+      ["ToroidCalibration_sbnd_Run1", "ToroidCalibration_icarus_Run2", 0.7281],
+      ["ToroidCalibration_sbnd_Run1", "ToroidCalibration_icarus_Run4", 0.985],
+      ["ToroidCalibration_icarus_Run2", "ToroidCalibration_icarus_Run4", 0.739]
+    ],
+
+    "_cross_correlations": "(Gumple knob, SPINE knob[, rho]): the same physical uncertainty, correlated rho (default cross_rho). Split splines are added automatically. A knob may have several partners; the prior must stay positive definite.",
+    "_pot": "POT toroid (loaddf.py, Nov 2026). The two analyses' toroid correlation models disagree (Gumple Nov17: SBND~ICARUS Run4 0.94-0.98, Run2~others ~0.7; SPINE: SBND~Run4 0.33), and no cross-correlation satisfies both, so ONE model is used: Gumple's 4x4 toroid correlations. SPINE's ICARUS Run2/Run4 knobs are Gumple's dials; its SBND knob is the POT-weighted sum of Gumple's Run1p1/Run1p2 (f = 0.3527/0.6473, Toroid +1 sigma 0.0043/0.0041). All 12 Gumple~SPINE toroid pairs follow from that (x 0.99), and correlation_overrides replaces SPINE's own toroid correlations by the same model. 4 decimals keep the prior positive definite. FOM dials have no SPINE counterpart and keep Gumple's own correlations.",
+    "cross_correlations": [
+      ["multisigma_SBNDRun1p1_POTToroid", "ToroidCalibration_sbnd_Run1", 0.9587],
+      ["multisigma_SBNDRun1p1_POTToroid", "ToroidCalibration_icarus_Run2", 0.6871],
+      ["multisigma_SBNDRun1p1_POTToroid", "ToroidCalibration_icarus_Run4", 0.9286],
+      ["multisigma_SBNDRun1p2_POTToroid", "ToroidCalibration_sbnd_Run1", 0.9799],
+      ["multisigma_SBNDRun1p2_POTToroid", "ToroidCalibration_icarus_Run2", 0.7197],
+      ["multisigma_SBNDRun1p2_POTToroid", "ToroidCalibration_icarus_Run4", 0.9742],
+      ["multisigma_ICARUSRun2_POTToroid", "ToroidCalibration_sbnd_Run1", 0.7208],
+      ["multisigma_ICARUSRun2_POTToroid", "ToroidCalibration_icarus_Run2", 0.99],
+      ["multisigma_ICARUSRun2_POTToroid", "ToroidCalibration_icarus_Run4", 0.7316],
+      ["multisigma_ICARUSRun4_POTToroid", "ToroidCalibration_sbnd_Run1", 0.9751],
+      ["multisigma_ICARUSRun4_POTToroid", "ToroidCalibration_icarus_Run2", 0.7316],
+      ["multisigma_ICARUSRun4_POTToroid", "ToroidCalibration_icarus_Run4", 0.99],
+      ["BIND", "BindingEnergy_SBN"],
+      ["Trigger_sbnd", "TriggerEmulation_sbnd_Run1"], ["WM-Xtheta_xw_sbnd", "WireModxThetaXW_sbnd_Run1"],
+      ["WM-YZ_sbnd", "MattModYZ_sbnd_Run1"], ["Dent_sbnd", "DENT_sbnd_Run1"], ["Gain_sbnd", "ChargeScale15_sbnd_Run1"],
+      ["SCE_icarus2", "SCE_icarus_Run2"], ["Trigger_icarus2", "TriggerEmulation_icarus_Run2"],
+      ["WM-Xtheta_xw_icarus2", "WireModxThetaXW_icarus_Run2"], ["WM-YZ_icarus2", "WireModYZ_icarus_Run2"],
+      ["Gain_icarus2", "ChargeScale_icarus_Run2"], ["SCE_icarus4", "SCE_icarus_Run4"],
+      ["Trigger_icarus4", "TriggerEmulation_icarus_Run4"], ["WM-Xtheta_xw_icarus4", "WireModxThetaXW_icarus_Run4"],
+      ["WM-YZ_icarus4", "WireModYZ_icarus_Run4"], ["Gain_icarus4", "ChargeScale_icarus_Run4"]
+    ]
+  }
+}

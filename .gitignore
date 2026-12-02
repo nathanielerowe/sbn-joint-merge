@@ -1,0 +1,19 @@
+# compiled helper (built on first use, next to make_overlap_friends.py or in ~/.cache/ovl_tool)
+ovl_tool_*
+*.so
+*.d
+*.pcm
+# products of the merge and the pipelines (run them from a work directory)
+merge_manifest*.json
+merge*.log
+*_datamc_merge.xml
+merge_config_datamc.json
+# PROfit caches, filled templates and plot outputs
+*.bin
+tmp_*.xml
+*.log
+*.pdf
+*.root
+# Python
+__pycache__/
+*.pyc
