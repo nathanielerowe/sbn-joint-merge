@@ -1,33 +1,30 @@
 #!/usr/bin/env python3
-"""make_sideband_templates.py -- non-overlapping (Gumple-only / SPINE-only) sideband versions of DataMC templates.
+"""make_sideband_templates.py -- sideband versions of DataMC templates: Gumple-only or SPINE-only.
 
---side gumple (default): Gumple's rendered DataMC templates -> the GUMPLE-ONLY sideband.
---side spine           : SPINE DataMC templates            -> the SPINE-ONLY sideband.
-For each template (MC and data), writes a copy with the SAME file name under --out/<SEL>/ (Gumple:
-SEL = GUMP / MAPLEMP / MAPLENP from the file name) or --out/SPINE/ (SPINE), so test_datamc.sh-style
-scripts run on it unchanged:
-  - every MCFile reads its merged copy (from the DataMC merge's manifest) and gets the friend
-    <tree>_ovl (SelectedEvents_ovl for Gumple, events/<sample>/selected_ovl for SPINE);
-  - every branch gets weight_2="(ovl_spine == 0) * (ovl_gump != 0)" (Gumple side: entries SPINE did
-    NOT select, in either of its channels) or "(ovl_gump == 0) * (ovl_spine != 0)" (SPINE side:
-    entries neither Gumple selection kept). The second factor keeps only entries the merge tested,
-    i.e. ones its selection of that side kept: a template with looser cuts cannot count untested
-    entries as non-overlapping (--no-tested-check drops it). An existing weight_2 is multiplied;
-  - --tree-map OLD=NEW swaps an MCFile's tree (e.g. a template's data tree for the one the merge
-    matched); SPINE templates go to --out/SPINE/<their directory>/ (sbnd_run1/, icarus_run2/, ...);
-  - every other file path (DetVarFiles / HistVarFiles, hist1d allowlist filename=...) gets the same
-    --path-map (those are read from the originals, not merged), with a warning for any that does
-    not exist;
-  - DetVarSections get include_only_weights="1", as in build_combined.py's _spinemain: the DetVar
-    samples are not matched, so the detector response is taken from the full Gumple selection and
-    applied to the Gumple-only remainder;
-  - BRANCH / BINS placeholders and commented-out blocks are left untouched.
+Normally run by run_datamc_sidebands.sh, after the DataMC merge. For each template (MC and data) it
+writes a copy with the SAME file name, so the plotting runs on it unchanged:
+  --side gumple  Gumple's rendered templates -> --out/<SEL>/ (SEL = GUMP / MAPLEMP / MAPLENP)
+  --side spine   SPINE templates             -> --out/SPINE/<template directory>/
+
+In each copy:
+  - every MCFile reads its merged copy (from the merge's manifest) with the friend <tree>_ovl;
+  - every branch gets the veto as weight_2 (multiplied with an existing one):
+      Gumple-only  (ovl_spine == 0) * (ovl_gump != 0)   SPINE did not select it, in either channel
+      SPINE-only   (ovl_gump == 0) * (ovl_spine != 0)   neither Gumple selection kept it
+    The second factor keeps only entries the merge actually tested (ones its selection of that side
+    kept), so a template with looser cuts cannot count untested entries as non-overlapping
+    (--no-tested-check drops it);
+  - DetVarSections get include_only_weights="1": the DetVar samples are not matched, so their
+    detector response is taken from the full Gumple selection and applied to the sideband;
+  - other file paths (DetVarFiles, HistVarFiles, hist1d entries) get --path-map only: those files
+    are read as they are, not merged;
+  - --tree-map OLD=NEW swaps an MCFile's tree (e.g. an external template's data tree);
+  - BRANCH / BINS placeholders and comments are left untouched.
 
   python3 make_sideband_templates.py --templates $OUT/GUMP/*.xml $OUT/MAPLEMP/*.xml \\
       --manifest merge_manifest_datamc.json --out $OUT_GO \\
       --path-map /exp/sbnd/data/users/nrowe/sbn-rewgted-28=/flare/.../sbn-rewgted-28
-  test_datamc.sh LABEL $OUT_GO
-  python3 make_sideband_templates.py --side spine --templates spine_templates/*.xml \\
+  python3 make_sideband_templates.py --side spine --templates spine_templates/*/*.xml \\
       --manifest merge_manifest_datamc.json --out $OUT_SO       # needs the merge run with --write both
 """
 import argparse
@@ -60,6 +57,7 @@ def hide_comments(t):
 
 
 def restore_comments(t, saved):
+    """Undo hide_comments."""
     return re.sub(r"\x00(\d+)\x00", lambda m: saved[int(m.group(1))], t)
 
 
@@ -97,6 +95,7 @@ def main():
     problems = []
 
     def rewrite_mcfile(mc, tpl):
+        """One MCFile: merged copy, its _ovl friend, the veto on every branch."""
         hdr = mc.split(">", 1)[0]
         src = remap(attr(hdr, "filename"), maps)
         if not src.startswith(gib + "/"):

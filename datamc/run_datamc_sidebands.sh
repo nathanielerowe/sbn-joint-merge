@@ -3,7 +3,7 @@
 ###  1. make_datamc_merge_inputs.py : merge inputs from the rendered DataMC templates + SPINE's XML (+ its data)
 ###  2. make_overlap_friends.py     : the matching. Gumple only: --write gumple (SPINE's files read, not copied);
 ###                                   with --spine-templates: --write both
-###  3. make_sideband_templates.py  : Gumple-only templates, same names, for test_datamc.sh
+###  3. make_sideband_templates.py  : Gumple-only templates, same names, for plot_datamc_sidebands.sh
 ###  4. (--spine-templates)          : SPINE-only templates, same names
 ### Run with -h for the options.
 set -euo pipefail
@@ -50,7 +50,7 @@ Options (default):
                          (default: this script's directory, ../merge or .., the first that has them)
   --config FILE          merge config (<merge-dir>/merge_config.json)
   --merged DIR           merged copies ($MERGED)
-  --out-gumple DIR       Gumple-only templates; give this to test_datamc.sh ($OUT_GUMPLE)
+  --out-gumple DIR       Gumple-only templates ($OUT_GUMPLE)
   --spine-sideband       SPINE-only sideband from templates GENERATED from --spine-xml (the XML the merge
                          takes SPINE's selection from): per run, like the Gumple ones, in DIR/templates/ of
                          --out-spine; their SPINE-only versions in --out-spine/SPINE/<run>/
@@ -58,7 +58,7 @@ Options (default):
                          default) or none (CV only: much faster plots, no error band)
   --spine-pot RUN=POT    detector (= data) POT of a generated SPINE run template, e.g. sbnd_run1=4.5e18;
                          default: SPINE's own data file (the POT histogram in its data directory)
-  --spine-templates DIR  instead: external SPINE DataMC templates: DIR/*.xml and DIR/*/*.xml (e.g. detector_data_access/ with
+  --spine-templates DIR  instead: external SPINE DataMC templates: DIR/*.xml and DIR/*/*.xml (e.g. one directory per run,
                          sbnd_run1/, icarus_run2/); adds the SPINE-only sideband (none)
   --spine-path-map O=N   path rewrite for external SPINE templates (e.g. their relative work/ paths, or their data
                          file for the one the merge matched); repeatable, the first matching one applies

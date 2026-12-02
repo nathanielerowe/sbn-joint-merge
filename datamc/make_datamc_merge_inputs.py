@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """make_datamc_merge_inputs.py -- inputs for a merge of the files the DataMC templates read.
 
-The Gumple-only sideband needs ovl_spine (did SPINE also select this interaction?) on every
-entry the DataMC comparisons use, MC and on-beam data. The merge provides it, as a friend in a
-copy of each file, so it has to run on exactly the files the rendered DataMC templates point at.
-This writes the three inputs for that merge:
+Normally run by run_datamc_sidebands.sh. The sidebands need the overlap flags (did the other
+analysis also select this interaction?) on every entry the DataMC comparisons use, MC and on-beam
+data. The merge writes them as friends into copies of the files, so it has to run on exactly the
+files the templates point at. This writes the three inputs for that merge:
 
   gumple_datamc_merge.xml   every MCFile of the given Gumple DataMC templates (MC, offbeam, dirt,
                             on-beam data); subchannels renamed so the merge knows the selection
@@ -45,11 +45,13 @@ def live(t):
 
 
 def attr(e, a):
+    """The value of attribute a in element text e, or None."""
     m = re.search(rf'(?<![\w-]){a}\s*=\s*"([^"]*)"', e)
     return m.group(1) if m else None
 
 
 def remap(path, maps):
+    """path with the first matching (OLD, NEW) prefix replaced."""
     for old, new in maps:
         if path.startswith(old):
             return new + path[len(old):]
@@ -80,6 +82,7 @@ def top_level_and(expr):
 
 
 def reco_only(expr):
+    """A cut string without its top-level && clauses that use truth (true_*)."""
     terms = [t for t in top_level_and(expr) if "true_" not in t]
     return " && ".join(terms) if terms else "1"
 

@@ -52,6 +52,7 @@ def file_pot(fn, hist):
 
 
 def prefix_of(fn):
+    """sbnd_run1 for .../sbnd_run1_cvrw.root (the run of a SPINE file)."""
     return re.sub(r"_(cvrw|cvmc|dirt|data)\.root$", "", os.path.basename(fn))
 
 
@@ -61,10 +62,12 @@ def variables(branch):
 
 
 def subchannel_lines(ch):
+    """The <subchannel .../> lines of a channel."""
     return re.findall(r"<subchannel\b[^>]*/>", ch)
 
 
 def channel_block(name, unit, subs):
+    """A template channel: BINS placeholder, True L/E and True E binnings, the subchannels."""
     return (f'<channel name="{name}" unit="{unit}">\n    BINS\n{TRUE_BINS}\n' +
             "".join(f"    {s}\n" for s in subs) + "</channel>")
 

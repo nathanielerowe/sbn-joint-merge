@@ -8,6 +8,15 @@ writes <out>_gumplemain.xml (overlap kept by Gumple), <out>_spinemain.xml (kept 
 The SPINE XML must have one combined ICARUS detector (Run2/Run4 MCFiles with scale 0.4/0.6).
 Production-specific settings come from the "build_combined" section of the config the merge ran
 with (merge_config.json, copied into the manifest), or from --config to change them without a new merge.
+
+How each XML is put together, from the two input XMLs and the merge's plan:
+  channels      Gumple's (with two extra variables, see below) and SPINE's
+  variations    SPINE's list, with shared knobs renamed to shared_<knob> and applied to both
+                analyses' subchannels; then Gumple's own and split knobs
+  correlations  both XMLs' (with the config's overrides), the cross-analysis pairs, and the
+                correlations they imply (so the prior stays positive definite)
+  MCFiles       every input MCFile, reading its merged copy, with the friends the merge added for
+                its tree; the overlap is handled differently in each of the three variants
 """
 import argparse, difflib, fnmatch, json, os, re
 from collections import defaultdict
@@ -37,21 +46,39 @@ CFG = M["config"]["build_combined"]
 RHO = CFG["cross_rho"]                       # cross-analysis correlation; 1.0 makes the prior singular
 SPINE_CHANNELS = "(" + "|".join(M["config"]["spine_channels"]) + ")"
 
-def strip_comments(t): return re.sub(r"<!--.*?-->", "", t, flags=re.S)
-def block(t, tag): return re.search(rf"<{tag}\b.*?</{tag}>", t, re.S).group(0)
-def blocks(t, tag): return re.findall(rf"<{tag}\b.*?</{tag}>", t, re.S)
+
+# ---------------------------------------------------------------- XML helpers
+
+def strip_comments(t):
+    """The XML without its comments."""
+    return re.sub(r"<!--.*?-->", "", t, flags=re.S)
+
+
+def block(t, tag):
+    """The first <tag>...</tag> element."""
+    return re.search(rf"<{tag}\b.*?</{tag}>", t, re.S).group(0)
+
+
+def blocks(t, tag):
+    """Every <tag>...</tag> element."""
+    return re.findall(rf"<{tag}\b.*?</{tag}>", t, re.S)
+
+
 def attr(e, a):
+    """The value of attribute a in element text e, or None."""
     m = re.search(rf'(?<![\w-]){a}\s*=\s*"([^"]*)"', e)
     return m.group(1) if m else None
 
 if 'name="ICARUSRun2"' in strip_comments(S):
     raise SystemExit("ERROR: the SPINE XML still splits ICARUS into Run2/Run4 detectors; use the combined-ICARUS version")
 
+# the merge's plan, by SPINE knob name (and by Gumple branch)
 SHARED = {sn for sn, v in PLAN.items() if v["mode"] == "shared"}
 SPLIT = {sn: v for sn, v in PLAN.items() if v["mode"] == "split"}
 BY_GUMPLE = {v["gumple_branch"]: v for v in PLAN.values()}
-SPINE_TRUTH = CFG["spine_xsec_subchannels"]
-SHARED_REGEX = f"({CFG['gumple_xsec_subchannels']}|{SPINE_TRUTH})"
+SPINE_TRUTH = CFG["spine_xsec_subchannels"]                                # SPINE's flux / xsec subchannels
+SHARED_REGEX = f"({CFG['gumple_xsec_subchannels']}|{SPINE_TRUTH})"           # ... and Gumple's: a shared knob
+
 
 # ---------------------------------------------------------------- channels
 # Gumple channels get var2 = true E (binning of the shared xsec splines) and var3 = 1D reco E,
@@ -60,6 +87,7 @@ TB = CFG["gumple_true_energy_bins"]
 
 
 def gumple_channel(ch):
+    """A Gumple <channel> with the two extra binnings after its True L/E one."""
     name = attr(ch.split(">", 1)[0], "name")
     if name not in CFG["gumple_reco_edges"]:
         raise SystemExit(f"ERROR: no gumple_reco_edges for Gumple channel '{name}' in the config")
@@ -71,8 +99,11 @@ def gumple_channel(ch):
 CHANNELS = ("\n".join(gumple_channel(ch) for ch in blocks(G, "channel")) + "\n\n" +
             "\n\n".join(blocks(S, "channel")))
 
+
 # ---------------------------------------------------------------- systematics
+
 def spine_allow(line):
+    """One line of SPINE's variation list, for the combined XML."""
     m = re.search(r">([^<]*)</allowlist>", line)
     name = m.group(1).strip() if m else ""
     if name in SHARED:                                       # one knob for both analyses
@@ -86,6 +117,8 @@ def spine_allow(line):
     return line
 
 spine_systs = "\n".join(spine_allow(l) for l in block(S, "variation_list").split("\n")[1:-1])
+# Gumple's entries: shared ones are already in SPINE's list (except reBruce dials SPINE does not list);
+# split ones read Gumple's own copy; Gumple-only ones as they are. <systematic> becomes <allowlist>.
 gumple_systs = []
 for e in re.findall(r"<systematic\b[^>]*?(?:/>|>[^<]*</systematic>)", strip_comments(block(G, "variation_list"))):
     t = re.search(r">([^<]*)</systematic>", e)
@@ -104,6 +137,7 @@ for e in re.findall(r"<systematic\b[^>]*?(?:/>|>[^<]*</systematic>)", strip_comm
     gumple_systs.append("    " + re.sub(r'\s*smooth="[^"]*"', "", e))
 VARLIST = ("<variation_list>\n" + spine_systs + "\n\n    <!-- Gumple-only and split knobs -->\n" +
            "\n".join(gumple_systs) + "\n</variation_list>")
+
 
 # ---------------------------------------------------------------- correlations
 # (Gumple knob, SPINE knob[, rho]): the same physical uncertainty; rho defaults to cross_rho. One knob
@@ -154,7 +188,12 @@ CORRELATIONS = "\n".join([f"<!-- prior correlations: original (with config overr
                          [f"<correlation>{a_} {b_} {r}</correlation>" for a_, b_, r in CROSS] +
                          [f"<correlation>{a_} {b_} {r}</correlation>" for a_, b_, r in implied])
 
+
 # ---------------------------------------------------------------- MCFiles
+# Each MCFile reads its merged copy, with the friends the merge wrote for its tree. The variant decides
+# what happens to events both analyses selected (OWNER_TEXT below).
+
+
 def friends_from_manifest(pattern, key):
     """Friend trees the merge wrote into EVERY file of this MCFile (PROfit needs them in all)."""
     sets = {tuple(sorted(M.get(key, {}).get(f, []))) for f in M["files"] if fnmatch.fnmatch(f, pattern)}
@@ -184,6 +223,7 @@ def no_systematics(mc):
 
 
 def mcfile(mc, side, owner):
+    """One input MCFile for the combined XML of this overlap variant (owner)."""
     if sample_of(side, mc) in NO_SYST:
         mc = no_systematics(mc)
     hdr = mc.split(">", 1)[0]
@@ -206,7 +246,7 @@ def mcfile(mc, side, owner):
     mc = re.sub(r"<MCFile\b([^>]*)>", lambda m: f"<MCFile{extra}{m.group(1)}>" +
                 "".join(f'\n    <friend treename="{f}" />' for f in friends), mc, count=1)
     if side == "gumple":
-        def branch(b):
+        def branch(b):                    # two extra variables (true E, 1D reco E), and the veto
             v = re.findall(r"<variable2D>.*?</variable2D>|<variable>.*?</variable>", b)
             b = b.replace(v[1], v[1] + f"\n        <variable>{'nu_E' if 'cvwgt' in b else '0'}</variable>"
                                        "\n        <variable>nu_E_calo</variable>", 1)
@@ -228,6 +268,7 @@ OWNER_TEXT = {
 
 
 def assemble(owner):
+    """The whole combined XML of one overlap variant."""
     detvar = block(G, "DetVarFiles")
     if owner == "spine":
         detvar = detvar.replace("<DetVarSection", '<DetVarSection include_only_weights="1"')
@@ -264,6 +305,7 @@ def assemble(owner):
 
 
 def check_paths(xml, name):
+    """Report the file paths of a written XML: merged copies (all made by the merge?) and originals."""
     paths = set(re.findall(r'filename\s*=\s*"([^"]+)"', strip_comments(xml)))
     made = set(M["files"].values())
     merged = [p for p in paths if p.startswith((GOB + "/", SOB + "/"))]
@@ -274,6 +316,8 @@ def check_paths(xml, name):
     for p in missing:
         print(f"  WARNING: {p} was not created by the merge")
 
+
+# ---------------------------------------------------------------- write the XML(s)
 
 for owner in (["gumple", "spine", "correlated"] if args.overlap_owner == "all" else [args.overlap_owner]):
     name = re.sub(r"(\.xml)?$", "_correlated.xml" if owner == "correlated" else f"_{owner}main.xml", args.out, count=1)

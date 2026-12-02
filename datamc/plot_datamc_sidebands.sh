@@ -2,7 +2,7 @@
 ### Data/MC plots of the sideband templates (from run_datamc_sidebands.sh) with PROfit, standalone:
 ### for each detector, selection and variable, fill the templates' BRANCH / BINS placeholders and run
 ###   PROfit -x <mc> --data <data> --force -t <tag> -o datamc [--shapeonly] plot
-### Binnings as in cafpyana's autoxml/test_datamc.sh. Run with -h for the options.
+### The Gumple binnings are those of cafpyana's autoxml/test_datamc.sh. Run with -h for the options.
 set -euo pipefail
 
 SIDE=gumple
@@ -97,7 +97,7 @@ if ! out=$("$PROFIT" -h 2>&1); then
 fi
 TEMPLATES=$(readlink -f "$TEMPLATES")
 
-### binnings (cafpyana autoxml/test_datamc.sh)
+### Gumple binnings (from cafpyana's autoxml/test_datamc.sh)
 declare -A COMMON=(
     [del_Tp]='<bins unit ="Transverse momenta [GeV/c]" edges="0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 1.0"/>'
     [slc_vtx_y]='<bins unit ="Vertex y [cm]" min="-200" max="200" nbins="20"/>'

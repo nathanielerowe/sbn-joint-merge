@@ -1,8 +1,22 @@
-// ovl_tool -- compiled ROOT helper for make_overlap_friends.py (no PyROOT / cling JIT).
-// Build:  g++ -O2 -o ovl_tool ovl_tool.cxx $(root-config --cflags --libs)
-// Usage:  ovl_tool <request.txt> [<request2.txt> ...]   (requests run in order in ONE process; stops at the first error)
-// A request is a text file of "KEY<TAB>value" lines with
-// CMD = names | eval | write | nuniv | vecsmulti | cvcheck | trunc | unitdials | import.
+// ovl_tool -- the compiled ROOT helper of make_overlap_friends.py: all of the merge's ROOT I/O
+// (no PyROOT, no cling JIT). rootio.Tool compiles it on first use; by hand:
+//   g++ -O2 -o ovl_tool ovl_tool.cxx $(root-config --cflags --libs)
+// Usage: ovl_tool <request.txt> [<request2.txt> ...]  -- requests run in order in ONE process (ROOT
+// starts once); the first error stops it. A request is a text file of "KEY<TAB>value" lines: CMD,
+// OUT (the result file), VERBOSE, and the command's own keys (".." = repeatable):
+//
+//   names      FILE.. TREE FRIEND..                 entries, and every branch / leaf name of the chain
+//   eval       FILE TREE FRIEND.. EXPR..            each expression at each entry, like PROfit
+//   nuniv      FILE TREES.. BRANCH..                vector length (universes) of each branch
+//   vecsmulti  FILE.. TREE FRIEND.. BRANCH.. ENTRY..  full weight vectors at the listed entries
+//   cvcheck    FILE.. TREE FRIEND.. BRANCH..        is each spline's weight at knob 0 exactly 1?
+//   write      FILE DIR NAME N IN BR..              <DIR>/<NAME>: Int_t branches from a raw int32 file
+//   trunc      FILE TREE OUTTREE OLD.. NEW.. IDX.. SIGMA..   renamed / subset copies of weight vectors
+//   import     FILE SRC SRCTREE OUTTREE MAINTREE    a tree of another file, copied in
+//   unitdials  FILE TREE OUTTREE BR..               no-op dials (weight 1)
+//
+// A FRIEND is a tree in the chain's own files, or "file::tree" in another (single) file. The result
+// formats are described above each command.
 #include "TChain.h"
 #include "TFile.h"
 #include "TDirectory.h"
@@ -103,6 +117,8 @@ static void add_names(TTree* t, std::ostream& o) {
     for (auto* x : *t->GetListOfBranches()) o << "NAME\t" << x->GetName() << "\n";
 }
 
+// Output: "N<TAB>entries", then "NAME<TAB>name" for every branch and leaf of the main tree and
+// its friends (read from the first file if the chain has no entries).
 static int cmd_names(const Req& r) {
     const strv files = r.many("FILE"), friends = r.many("FRIEND");
     const std::string tree = r.one("TREE");
@@ -266,10 +282,10 @@ static int cmd_vecsmulti(const Req& r) {
 }
 
 // For each BRANCH (a spline knob; knob values in BRANCH_sigma): over EVERY entry of the chain, is
-// the weight at knob value 0 exactly 1 (|w - 1| <= TOL, default 1e-6)? Decides whether a grid that
-// lacks 0 is the same knob as one that has it: PROfit inserts the CV (ratio 1) at 0 for the former.
+// the weight at knob value 0 exactly 1 (|w - 1| <= 1e-6)? Decides whether a grid that lacks 0 is
+// the same knob as one that has it: PROfit inserts the CV (ratio 1) at 0 for the former.
 // Output per BRANCH: "CV <tab> branch <tab> ok|missing <tab> entries with knob 0 <tab> entries with
-// |w(0) - 1| > TOL <tab> largest |w(0) - 1| <tab> entries without knob 0".
+// |w(0) - 1| > 1e-6 <tab> largest |w(0) - 1| <tab> entries without knob 0".
 static int cmd_cvcheck(const Req& r) {
     OvlChain c(r.many("FILE"), r.one("TREE"), r.many("FRIEND"));
     const strv brs = r.many("BRANCH");
@@ -315,10 +331,7 @@ static int cmd_cvcheck(const Req& r) {
     return 0;
 }
 
-// Write OUTTREE in FILE with OLD branches of TREE copied under NEW names, each std::vector
-// reduced to the universes listed in IDX ("i,j,k", same element type as the original). If SIGMA
-// is not "-", a NEW_sigma branch with those knob values is written too. No OLD -> an
-// entry-aligned placeholder tree, so every file of an MCFile carries the friend.
+// Helpers of trunc: one per-entry copy (SelCol), its branches (setup_cols), its values (fill_cols).
 template <class T>
 struct SelCol {
     std::vector<T>* in = nullptr;
@@ -376,8 +389,12 @@ static long first_len(TTree* t, const std::string& name, const std::string& cls)
     return n;
 }
 
-// Copies whose OLD branch TREE lacks are skipped (no separate `names` probe is needed); an existing
-// OUTTREE is replaced. A copy of a WHOLE vector (IDX = 0..n-1, n = its length at entry 0) is a
+// OUTTREE in FILE with the OLD branches of TREE copied under NEW names, each std::vector reduced to
+// the universes listed in IDX ("i,j,k", same element type as the original). If SIGMA is not "-", a
+// NEW_sigma branch with those knob values is written too. Copies whose OLD branch TREE lacks are
+// skipped (no separate `names` probe is needed); with none left, an entry-aligned placeholder tree
+// is written, so every file of an MCFile carries the friend. An existing OUTTREE is replaced.
+// A copy of a WHOLE vector (IDX = 0..n-1, n = its length at entry 0) is a
 // pure rename: its compressed baskets are copied (CloneTree "fast") instead of being decompressed,
 // re-filled and re-compressed event by event. Subset copies and _sigma branches are filled per entry.
 static int cmd_trunc(const Req& r) {

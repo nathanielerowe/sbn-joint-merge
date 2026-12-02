@@ -11,14 +11,21 @@ Requirements: Python 3 (standard library + numpy) and the C++ ROOT that PROfit u
 
 ## Layout
 
-| directory | contents |
+| file | contents |
 |---|---|
-| `merge/` | the merge (`make_overlap_friends.py` + `ovl_tool.cxx`), the combined XMLs (`build_combined.py`), and `merge_config.json` with everything production-specific |
-| `datamc/` | the Data/MC sideband pipeline (Gumple-only and SPINE-only), its plotting loop and helpers; uses `merge/` |
+| `merge/make_overlap_friends.py` | **the merge** (run this): options, selections, vertex matching, SPINE's reBruce trees, the write pass |
+| `merge/systematics.py` | the systematics both analyses use: weight agreement on matched events, shared or split |
+| `merge/rootio.py` | `ovl_tool` (compiles and runs it) and the parallel copies of the input files |
+| `merge/common.py` | configuration, run-time state, logging, XML helpers |
+| `merge/ovl_tool.cxx` | the C++ ROOT helper: all ROOT I/O of the merge (its header lists the commands) |
+| `merge/build_combined.py` | **the combined XMLs** from a merge's manifest |
+| `merge/merge_config.json` | everything production-specific (each setting is described in the file) |
+| `datamc/run_datamc_sidebands.sh` | **the Data/MC sideband pipeline** (Gumple-only and SPINE-only); the other `datamc/` scripts are its steps |
+| `datamc/plot_datamc_sidebands.sh` | **the Data/MC plots** of the sideband templates (PROfit) |
 | `merge_overview.png` | the overview diagram |
 
-The scripts in `datamc/` find the merge scripts in their own directory, in `../merge` (this layout) or
-in `..`, whichever has them first; `--merge-dir` overrides.
+The scripts in `datamc/` find the merge in their own directory, in `../merge` (this layout) or in `..`,
+whichever has it first; `--merge-dir` overrides.
 
 ## 1. Combined fit
 
