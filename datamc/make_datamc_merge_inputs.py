@@ -39,19 +39,9 @@ SPINE_DATA_DIRS = {"events/sbnd_offbeam/": "events/sbnd_bnblight/",
                    "events/icarus_offbeam_run4/": "events/icarus_bnblight_run4/"}
 
 
-def split_comments(t):
-    """[(is_comment, text)] so comments (e.g. commented-out MCFiles) are left alone."""
-    parts, pos = [], 0
-    for m in re.finditer(r"<!--.*?-->", t, re.S):
-        parts.append((False, t[pos:m.start()]))
-        parts.append((True, m.group(0)))
-        pos = m.end()
-    parts.append((False, t[pos:]))
-    return parts
-
-
 def live(t):
-    return "".join(s for c, s in split_comments(t) if not c)
+    """The XML without its comments (commented-out MCFiles etc. are ignored)."""
+    return re.sub(r"<!--.*?-->", "", t, flags=re.S)
 
 
 def attr(e, a):

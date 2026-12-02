@@ -256,13 +256,8 @@ class Tool:
         with open(inp, "wb") as f:
             for v in cols.values():
                 np.asarray(v, dtype="<i4").tofile(f)
-        return ("write", [("FILE", file), ("DIR", d), ("NAME", base + "_ovl"), ("TITLE", f"selection flags for {tree}"),
-                          ("N", len(next(iter(cols.values())))), ("IN", inp), ("VECTOR", 0), ("FORCE", 1)] +
-                [("BR", b) for b in cols])
-
-    def write_many(self, file, items):
-        """<tree>_ovl for every (tree, cols) of one file, in one process."""
-        self.run_many([self.write_req(file, tree, cols) for tree, cols in items])
+        return ("write", [("FILE", file), ("DIR", d), ("NAME", base + "_ovl"), ("N", len(next(iter(cols.values())))),
+                          ("IN", inp)] + [("BR", b) for b in cols])
 
     def nuniv(self, file, trees, branches):
         out, _ = self.run("nuniv", [("FILE", file)] + [("TREES", t) for t in trees] + [("BRANCH", b) for b in branches])
@@ -310,9 +305,9 @@ class Tool:
 
     def copy_req(self, file, tree, items):
         """<tree>_sbn with (old, new, universe indices, knob values or None) copies, or a placeholder.
-        Copies whose old branch the tree lacks are skipped by ovl_tool (SKIPMISSING), so no `names`
-        probe is needed; whole-vector copies are basket copies."""
-        return ("trunc", [("FILE", file), ("TREE", tree), ("OUTTREE", tree + "_sbn"), ("FORCE", 1), ("SKIPMISSING", 1)] +
+        Copies whose old branch the tree lacks are skipped by ovl_tool, so no `names` probe is needed;
+        whole-vector copies are basket copies."""
+        return ("trunc", [("FILE", file), ("TREE", tree), ("OUTTREE", tree + "_sbn")] +
                 [("OLD", o) for o, _, _, _ in items] + [("NEW", n) for _, n, _, _ in items] +
                 [("IDX", ",".join(map(str, ix))) for _, _, ix, _ in items] +
                 [("SIGMA", "-" if sg is None else ",".join(repr(float(x)) for x in sg)) for *_, sg in items])
@@ -511,23 +506,15 @@ def load(mcs, side, a):
     return trees
 
 
-def _norm(dd):
-    """|dvtx| exactly as np.linalg.norm of one 3-vector (the original per-pair code): the vectorised
-    sum of squares can differ in the last bit, which would reorder exactly tied candidates."""
-    return np.array([np.linalg.norm(v) for v in dd]) if len(dd) else np.zeros(0)
-
-
 def _pairs_within(xg, xs, tol, block=4_000_000):
     """(d, gi, si) of every G x S pair with |dvtx| <= tol, in blocks so a large group never builds
-    the full distance matrix. Prefilter vectorised, exact distance for the few candidates."""
+    the full distance matrix."""
     rows = max(1, block // max(1, len(xs)))
     out = []
     for g0 in range(0, len(xg), rows):
         dd = xg[g0:g0 + rows, None, :] - xs[None, :, :]
-        gi, si = np.nonzero(np.einsum("ijk,ijk->ij", dd, dd) <= (tol * (1 + 1e-9)) ** 2)
-        d = _norm(dd[gi, si])
-        ok = d <= tol
-        out.append((d[ok], gi[ok] + g0, si[ok]))
+        gi, si = np.nonzero(np.einsum("ijk,ijk->ij", dd, dd) <= tol ** 2)
+        out.append((np.sqrt(np.einsum("ij,ij->i", dd[gi, si], dd[gi, si])), gi + g0, si))
     if not out:
         return np.zeros(0), np.zeros(0, np.int64), np.zeros(0, np.int64)
     return tuple(np.concatenate(x) for x in zip(*out))
@@ -577,8 +564,6 @@ def match(gtrees, strees, a):
             r_g, r_s = order[start[one]], order[start[one] + 1]
             dd = xyz[r_g] - xyz[r_s]
             d = np.sqrt(np.einsum("ij,ij->i", dd, dd))
-            edge = np.nonzero(np.abs(d - a.vtx_tol) <= 1e-9 * max(1.0, a.vtx_tol))[0]
-            d[edge] = _norm(dd[edge])                         # decide the boundary exactly as before
             ok = d <= a.vtx_tol
             g_used[r_g[ok]] = s_used[r_s[ok]] = True
             accepted += zip(one[ok], np.zeros(ok.sum(), int), r_g[ok], r_s[ok], d[ok])
@@ -743,7 +728,7 @@ def plan_systematics(gtext, stext, gtrees, strees, pairs, a):
     trees_of = {"gumple": gtrees, "spine": strees}
 
     def grids(k):
-        """Knob points of a matched event on each side, or None."""
+        """Knob points (_sigma) of a matched event on each side, or None."""
         sn, gb = k["spine"], k["gumple_branch"]
         ng, ns = nuniv["gumple"].get(gb), nuniv["spine"].get(sn)
         if not ng or not ns:
@@ -753,20 +738,19 @@ def plan_systematics(gtext, stext, gtrees, strees, pairs, a):
         if gs is None or ss is None or not len(gs) or np.isnan(gs[0]).all() or np.isnan(ss[0]).all():
             return None
         return gs[0], ss[0]
+    grid = {k["spine"]: grids(k) for k in common if k["kind"] == "spline"}
+    fin = lambda v: [float(x) for x in v if np.isfinite(x)]
+    common_pts = lambda gs, ss: [x for x in ss if np.isfinite(x) and np.any(np.abs(gs - x) < 1e-6)]
 
     # one-point candidates: < 2 common points, knob 0 on exactly one side, >= 1 common nonzero point
     implicit = {}                                            # spine knob -> (side with knob 0, its branch)
     if not a.no_implicit_cv:
         for k in common:
-            gr = grids(k) if k["kind"] == "spline" else None
-            if gr is None:
+            if grid.get(k["spine"]) is None:
                 continue
-            gs, ss = gr
-            fin = lambda v: [float(x) for x in v if np.isfinite(x)]
-            g0, s0 = 0.0 in fin(gs), 0.0 in fin(ss)
-            common_nz = [x for x in fin(ss) if x != 0 and np.any(np.abs(gs - x) < 1e-6)]
-            n_common = len([x for x in fin(ss) if np.any(np.abs(gs - x) < 1e-6)])
-            if n_common < 2 and g0 != s0 and common_nz:
+            gs, ss = grid[k["spine"]]
+            g0, s0, pts = 0.0 in fin(gs), 0.0 in fin(ss), common_pts(gs, ss)
+            if len(pts) < 2 and g0 != s0 and any(x != 0 for x in pts):
                 implicit[k["spine"]] = ("gumple", k["gumple_branch"]) if g0 else ("spine", k["spine"])
     cv_ok = {}                                               # spine knob -> (ok, explanation)
     if implicit:
@@ -826,21 +810,18 @@ def plan_systematics(gtext, stext, gtrees, strees, pairs, a):
                 continue
             plan[sn] = share(k, ix, ix, None)
         else:
-            gs = pw.per_pair("gumple", gb + "_sigma", max(ng), 1)
-            ss = pw.per_pair("spine", sn + "_sigma", max(ns), 1)
-            if gs is None or ss is None or not len(gs) or np.isnan(gs[0]).all() or np.isnan(ss[0]).all():
+            if grid[sn] is None:
                 plan[sn] = split(k, "no matched events or no _sigma knob values")
                 continue
-            gs, ss = gs[0], ss[0]
-            pts = [x for x in ss if np.isfinite(x) and np.any(np.abs(gs - x) < 1e-6)]
+            gs, ss = grid[sn]
+            pts = common_pts(gs, ss)
             note = ""
             if len(pts) < 2:
-                show = lambda v: [float(x) for x in v if np.isfinite(x)]
                 if sn in cv_ok and cv_ok[sn][0]:
                     pts = [x for x in pts if x != 0]                 # share on the common nonzero points
                     note = f"implicit CV at knob 0: {cv_ok[sn][1]}"
                 else:
-                    why = f"knob points do not overlap ({show(gs)} vs {show(ss)})"
+                    why = f"knob points do not overlap ({fin(gs)} vs {fin(ss)})"
                     if sn in cv_ok:
                         why += f"; implicit CV at 0 rejected: {cv_ok[sn][1]}"
                     plan[sn] = split(k, why)
@@ -876,7 +857,7 @@ def plan_systematics(gtext, stext, gtrees, strees, pairs, a):
     return plan, copies
 
 
-def slim_of(src, a):
+def slim_of(src):
     """Where SPINE keeps reBruce's fake-data tree for this file: <prefix>_fakedata_slim.root."""
     prefix = re.sub(r"_(cvrw|cvmc|dirt|data)\.root$", "", os.path.basename(src))
     return CFG["spine_fakedata"].format(dir=os.path.dirname(src), prefix=prefix)
@@ -890,7 +871,7 @@ def _has_tree(file, tree):
         return False
 
 
-def defer_fakedata(smc, a):
+def defer_fakedata(smc):
     """A fake-data friend that spine.xml lists but the MCFile's own file lacks (it lives in the
     *_fakedata_slim file) is set aside here and imported into the merged copy later. Also adds the
     friend for files whose slim file has one, when spine.xml does not list it. (Probes run in parallel.)"""
@@ -903,7 +884,7 @@ def defer_fakedata(smc, a):
         for fr in [f for f in friends if "fakedata" in f]:
             if _has_tree(src, fr):
                 continue                                     # already in the MCFile's own file
-            slim = slim_of(src, a)
+            slim = slim_of(src)
             if _has_tree(slim, fr):
                 found.append((mc["tree"], fr, slim))
             friends = [f for f in friends if f != fr]        # no reBruce tree, or imported later
@@ -1017,8 +998,6 @@ def main():
                     help="which side's files to copy and write friends into (both are always READ, for the matching). "
                          "'gumple' when only Gumple's files are used afterwards, e.g. the DataMC sideband: saves "
                          "copying SPINE's files")
-    ap.add_argument("--no-next-hint", action="store_true",
-                    help="do not print the build_combined.py hint at the end (pipelines without that step)")
     ap.add_argument("--no-implicit-cv", action="store_true",
                     help="never share a spline whose grid lacks knob 0 with one that has it (old behaviour: split)")
     ap.add_argument("--copy-chunk-mb", type=int, default=512,
@@ -1051,7 +1030,7 @@ def main():
     files.start(([(f, "gumple") for m in gmc for f in expand(m["filename"])] if a.write != "spine" else []) +
                 ([(f, "spine") for m in smc for f in expand(m["filename"])] if a.write != "gumple" else []))
 
-    pending = defer_fakedata(smc, a)          # reBruce trees that live in the *_fakedata_slim files
+    pending = defer_fakedata(smc)             # reBruce trees that live in the *_fakedata_slim files
     stage("selections")
     gtrees, strees = load(gmc, "gumple", a), load(smc, "spine", a)
     stage("vertex matching")
@@ -1065,7 +1044,7 @@ def main():
     files.finish()
 
     json.dump({
-        "gumple_xml": os.path.abspath(a.gumple), "spine_xml": os.path.abspath(a.spine), "in_place": False,
+        "gumple_xml": os.path.abspath(a.gumple), "spine_xml": os.path.abspath(a.spine),
         "gumple_in_base": a.gumple_in_base, "gumple_out_base": a.gumple_out_base,
         "spine_in_base": a.spine_in_base, "spine_out_base": a.spine_out_base,
         "files": files.done, "systematics": plan, "sbn_trees": sbn, "ovl_trees": ovl, "fakedata_trees": fakedata,
@@ -1074,9 +1053,6 @@ def main():
         "config_file": os.path.abspath(a.config), "config": CFG,
     }, open(a.manifest, "w"), indent=1)
     stage(f"done: {a.manifest}")
-    if not a.no_next_hint:                       # the build_combined.py step of the main pipeline
-        print(f"\nnext: python3 {os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_combined.py')} "
-              f"--manifest {a.manifest} -o combined_gumple_spine.xml")
     shutil.rmtree(TOOL.tmp, ignore_errors=True)
 
 

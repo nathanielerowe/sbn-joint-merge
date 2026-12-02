@@ -159,8 +159,7 @@ static int cmd_eval(const Req& r) {
 }
 
 // Overlap friend <DIR>/<NAME> with int branches BR... (in order), read from a raw int32 file
-// holding nbranch x N values (branch-major). Plain Int_t by default; VECTOR=1 -> one-element
-// std::vector<int> per entry.
+// holding nbranch x N values (branch-major), as Int_t branches. An existing tree of that name is replaced.
 static int cmd_write(const Req& r) {
     const Long64_t n = std::stoll(r.one("N"));
     const strv brs = r.many("BR");
@@ -177,24 +176,16 @@ static int cmd_write(const Req& r) {
     const std::string dir = r.many("DIR").empty() ? "" : r.one("DIR"), name = r.one("NAME");
     TDirectory* d = dir.empty() ? (TDirectory*)f.get() : f->GetDirectory(dir.c_str());
     if (!d) throw std::runtime_error("no directory '" + dir + "' in " + r.one("FILE"));
-    if (d->Get(name.c_str())) {
-        if (!r.flag("FORCE")) throw std::runtime_error(name + " exists in " + r.one("FILE") + "; use --force");
-        d->Delete((name + ";*").c_str());
-    }
+    d->Delete((name + ";*").c_str());                // an earlier version of the tree, if any
     d->cd();
-    auto* t = new TTree(name.c_str(), r.one("TITLE").c_str());   // owned by d
-    const bool vec = r.flag("VECTOR");
+    auto* t = new TTree(name.c_str(), "overlap flags");  // owned by d
     std::vector<int> iv(brs.size(), 0);
-    std::vector<std::vector<int>> vv(brs.size(), std::vector<int>(1));
-    for (size_t k = 0; k < brs.size(); ++k) {
-        if (vec) t->Branch(brs[k].c_str(), &vv[k]);
-        else     t->Branch(brs[k].c_str(), &iv[k], (brs[k] + "/I").c_str());
-    }
+    for (size_t k = 0; k < brs.size(); ++k) t->Branch(brs[k].c_str(), &iv[k], (brs[k] + "/I").c_str());
     for (Long64_t i = 0; i < n; ++i) {
-        for (size_t k = 0; k < brs.size(); ++k) iv[k] = vv[k][0] = cols[k][i];
+        for (size_t k = 0; k < brs.size(); ++k) iv[k] = cols[k][i];
         t->Fill();
     }
-    OLOG(1, "  filled " << t->GetEntries() << " entries into " << dir << "/" << name << (vec ? " (std::vector<int>)" : " (Int_t)"));
+    OLOG(1, "  filled " << t->GetEntries() << " entries into " << dir << "/" << name);
     t->Write("", TObject::kOverwrite);
     f->Close();
     OLOG(1, "  done");
@@ -282,7 +273,7 @@ static int cmd_vecsmulti(const Req& r) {
 static int cmd_cvcheck(const Req& r) {
     OvlChain c(r.many("FILE"), r.one("TREE"), r.many("FRIEND"));
     const strv brs = r.many("BRANCH");
-    const double tol = r.many("TOL").empty() ? 1e-6 : std::stod(r.one("TOL"));
+    const double tol = 1e-6;                         // |w(0) - 1| allowed
     std::vector<std::unique_ptr<TTreeFormula>> w(brs.size()), sg(brs.size());
     {
         const int lvl = gErrorIgnoreLevel;
@@ -385,8 +376,8 @@ static long first_len(TTree* t, const std::string& name, const std::string& cls)
     return n;
 }
 
-// OLD branches absent from TREE are an error, or skipped with SKIPMISSING=1 (then no separate
-// `names` probe is needed). A copy of a WHOLE vector (IDX = 0..n-1, n = its length at entry 0) is a
+// Copies whose OLD branch TREE lacks are skipped (no separate `names` probe is needed); an existing
+// OUTTREE is replaced. A copy of a WHOLE vector (IDX = 0..n-1, n = its length at entry 0) is a
 // pure rename: its compressed baskets are copied (CloneTree "fast") instead of being decompressed,
 // re-filled and re-compressed event by event. Subset copies and _sigma branches are filled per entry.
 static int cmd_trunc(const Req& r) {
@@ -394,7 +385,6 @@ static int cmd_trunc(const Req& r) {
     strv olds = r.many("OLD"), news = r.many("NEW"), idxs = r.many("IDX"), sigs = r.many("SIGMA");
     if (olds.size() != news.size() || olds.size() != idxs.size() || olds.size() != sigs.size())
         throw std::runtime_error("OLD/NEW/IDX/SIGMA size mismatch");
-    const bool skip_missing = r.flag("SKIPMISSING");
     std::unique_ptr<TFile> f(TFile::Open(fn.c_str(), "UPDATE"));
     if (!f || f->IsZombie()) throw std::runtime_error("cannot open " + fn + " for UPDATE");
     auto* t = dynamic_cast<TTree*>(f->Get(tree.c_str()));
@@ -403,11 +393,8 @@ static int cmd_trunc(const Req& r) {
     const std::string oname = outname.find('/') == std::string::npos ? outname : outname.substr(outname.rfind('/') + 1);
     TDirectory* d = dir.empty() ? (TDirectory*)f.get() : f->GetDirectory(dir.c_str());
     if (!d) throw std::runtime_error("no directory " + dir + " in " + fn);
-    if (d->Get(oname.c_str())) {
-        if (!r.flag("FORCE")) throw std::runtime_error(oname + " exists in " + fn + "; use --force");
-        d->Delete((oname + ";*").c_str());
-    }
-    if (skip_missing) {                              // drop copies whose OLD branch this tree lacks
+    d->Delete((oname + ";*").c_str());               // an earlier version of the tree, if any
+    {                                                // drop copies whose OLD branch this tree lacks
         strv o2, n2, i2, s2;
         for (size_t i = 0; i < olds.size(); ++i)
             if (t->GetBranch(olds[i].c_str())) { o2.push_back(olds[i]); n2.push_back(news[i]); i2.push_back(idxs[i]); s2.push_back(sigs[i]); }

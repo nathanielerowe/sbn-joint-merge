@@ -89,13 +89,9 @@ def main():
     ap.add_argument("--spine-data-tree", default="selected", help="tree inside SPINE's data directories")
     ap.add_argument("--pot", action="append", default=[], metavar="RUN=POT",
                     help="detector (= data) POT for a run, e.g. sbnd_run1=4.5e18; overrides the data file's own POT")
-    ap.add_argument("--fallback-pot", action="append", default=[], metavar="RUN=POT",
-                    help="POT to use if the run's data file has no POT histogram (the driver passes the Gumple "
-                         "data template's)")
     ap.add_argument("--pot-hist", default="POT", help="name of the POT histogram in the data directory (default POT)")
     a = ap.parse_args()
     pots = dict(p.split("=", 1) for p in a.pot)
-    fallback = dict(p.split("=", 1) for p in a.fallback_pot)
     S = live(open(a.spine_xml).read())
 
     model = re.search(r"<model\b.*?</model>", S, re.S)
@@ -127,14 +123,12 @@ def main():
         if not os.path.exists(dfile):
             print(f"WARNING: {dfile} does not exist (yet)", file=sys.stderr)
         # the detector POT = the data's exposure: --pot, else the data file's own POT histogram, else the
-        # fallback (Gumple's data template), else the XML's (an analysis target: absolute plots would be off)
+        # XML's (an analysis target: absolute plots would be off)
         hist = f"{ddir}{a.pot_hist}"
         if run in pots:
             pot, src = pots[run], "--pot"
         elif (fp := file_pot(dfile, hist)) is not None:
             pot, src = fp, f"{os.path.basename(dfile)}:{hist}"
-        elif run in fallback:
-            pot, src = fallback[run], "fallback (no POT histogram in the data file)"
         elif det_pot.get(det):
             pot, src = det_pot[det], "the XML's detector POT (NOT the data POT: absolute plots will be off)"
             print(f"WARNING: {run}: no data POT found; using {src}", file=sys.stderr)

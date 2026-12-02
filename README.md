@@ -88,8 +88,7 @@ bash $REPO/datamc/combine_pdfs.sh sideband_plots
   SPINE templates leave SPINE's histogram detector systematics out: they are binned in the analysis
   variable and would be wrong for other plotted variables.
 - **POT:** each generated SPINE template's detector POT is SPINE's own data exposure, read from its data
-  file (`--spine-pot` overrides; the Gumple data template's POT is only a fallback). The data enters
-  unscaled and the MC is scaled to it.
+  file (`--spine-pot` overrides). The data enters unscaled and the MC is scaled to it.
 - **Assumption:** SPINE's on-beam data and Gumple's cover the same runs; data events from runs only one
   sample contains would look non-overlapping.
 

@@ -37,6 +37,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_datamc_merge_inputs import attr, remap, selection_of as gumple_selection    # noqa: E402
+
 VETO = {"gumple": "(ovl_spine == 0)", "spine": "(ovl_gump == 0)"}
 # The merge only matched entries its OWN selection of that side kept. A template whose cuts are looser
 # would otherwise count never-tested entries as non-overlapping; requiring the side's own bit keeps
@@ -60,25 +63,11 @@ def restore_comments(t, saved):
     return re.sub(r"\x00(\d+)\x00", lambda m: saved[int(m.group(1))], t)
 
 
-def attr(e, a):
-    m = re.search(rf'(?<![\w-]){a}\s*=\s*"([^"]*)"', e)
-    return m.group(1) if m else None
-
-
-def remap(path, maps):
-    for old, new in maps:
-        if path.startswith(old):
-            return new + path[len(old):]
-    return path
-
-
 def selection_of(path, side):
-    if side == "spine":                            # SPINE/<template directory>: sbnd_run1/ and icarus_run2/
+    """Output subdirectory: GUMP / MAPLEMP / ... for Gumple, SPINE/<template directory> for SPINE."""
+    if side == "spine":                            # sbnd_run1/, icarus_run2/, ...
         return os.path.join("SPINE", os.path.basename(os.path.dirname(os.path.abspath(path))))
-    m = re.search(r"_(GUMP|MAPLEMP|MAPLENP)\.xml$", os.path.basename(path)) or re.search(r"/(GUMP|MAPLEMP|MAPLENP)/", path)
-    if not m:
-        sys.exit(f"ERROR: cannot tell the selection of {path}")
-    return m.group(1)
+    return gumple_selection(path)
 
 
 def main():

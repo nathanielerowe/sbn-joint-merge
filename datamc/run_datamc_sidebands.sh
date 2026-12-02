@@ -24,7 +24,6 @@ SPINE_TEMPLATES_DIR=""
 SPINE_GEN=0
 SPINE_POTS=()
 SPINE_SYST=weights
-SPINE_WORK=/flare/neutrinoGPU/nupur/spineosc_analysis/work
 SPINE_EXTRA_MAPS=()
 SPINE_EXTRA_TREES=()
 OUT_SPINE=$BASE/datamc_spine_only
@@ -58,15 +57,12 @@ Options (default):
   --spine-systematics S  systematics in the generated SPINE templates: weights (flux/xsec/norm/MC stat,
                          default) or none (CV only: much faster plots, no error band)
   --spine-pot RUN=POT    detector (= data) POT of a generated SPINE run template, e.g. sbnd_run1=4.5e18;
-                         default: SPINE's own data file (the POT histogram in its data directory); only if
-                         that has none, the POT of the matching Gumple data template
+                         default: SPINE's own data file (the POT histogram in its data directory)
   --spine-templates DIR  instead: external SPINE DataMC templates: DIR/*.xml and DIR/*/*.xml (e.g. detector_data_access/ with
                          sbnd_run1/, icarus_run2/); adds the SPINE-only sideband (none)
-  --spine-work DIR       where the SPINE templates' relative work/ paths point ($SPINE_WORK). Their data
-                         (work/<det>_dataaccess.root : events/<...>_bnblight_full/selected) is swapped for the
-                         data the merge matched (<det>_data.root : events/<...>bnblight.../selected)
-  --spine-path-map O=N   extra path rewrite for the SPINE templates (before the defaults); repeatable
-  --spine-tree-map O=N   extra tree swap for the SPINE templates (before the defaults); repeatable
+  --spine-path-map O=N   path rewrite for external SPINE templates (e.g. their relative work/ paths, or their data
+                         file for the one the merge matched); repeatable, the first matching one applies
+  --spine-tree-map O=N   tree swap for external SPINE templates (e.g. their data tree); repeatable
   --out-spine DIR        SPINE-only templates go to DIR/SPINE/ ($OUT_SPINE)
   --selections "S ..."   Gumple selections to process ("$SELECTIONS")
   -j, --jobs N           parallel ovl_tool jobs ($JOBS)
@@ -95,7 +91,6 @@ while [ $# -gt 0 ]; do
         --spine-pot)       need "$@"; SPINE_POTS+=(--pot "$2"); shift 2 ;;
         --spine-systematics) need "$@"; SPINE_SYST=$2; shift 2 ;;
         --out-spine)       need "$@"; OUT_SPINE=$2; shift 2 ;;
-        --spine-work)      need "$@"; SPINE_WORK=$2; shift 2 ;;
         --spine-path-map)  need "$@"; SPINE_EXTRA_MAPS+=(--path-map "$2"); shift 2 ;;
         --spine-tree-map)  need "$@"; SPINE_EXTRA_TREES+=(--tree-map "$2"); shift 2 ;;
         --selections)      need "$@"; SELECTIONS=$2; shift 2 ;;
@@ -146,25 +141,6 @@ SPINE_TEMPLATES=()
 if [ "$SPINE_GEN" = 1 ]; then
     [ -z "$SPINE_TEMPLATES_DIR" ] || { echo "ERROR: --spine-sideband and --spine-templates exclude each other" >&2; exit 2; }
     SPINE_TEMPLATES_DIR=$OUT_SPINE/templates
-    ### fallback data POT per run from the Gumple data templates, used only where SPINE's data file has no
-    ### POT histogram (the generator reads that first); --spine-pot overrides both
-    sel1=${SELECTIONS%% *}
-    for pair in sbnd_run1:sbnd_data_bash icarus_run2:icarus_data2_bash icarus_run4:icarus4_data_bash; do
-        run=${pair%%:*}; f="$TEMPLATES_DIR/$sel1/${pair#*:}_$sel1.xml"
-        case " ${SPINE_POTS[*]-} " in *" $run="*) continue ;; esac
-        if [ ! -f "$f" ]; then
-            continue
-        fi
-        ### the live <detector pot=...> of the Gumple data template (comments of any length removed)
-        pot=$(python3 -c 'import re, sys
-x = re.sub(r"<!--.*?-->", "", open(sys.argv[1]).read(), flags=re.S)
-m = re.findall(r"<detector\b[^>]*?\bpot\s*=\s*\"([^\"]+)\"", x)
-print(m[0] if len(m) == 1 else "")' "$f")
-        if [ -z "$pot" ]; then
-            echo "ERROR: cannot read one data POT from $f (no or several <detector pot=...>); pass --spine-pot $run=<POT>" >&2; exit 2
-        fi
-        SPINE_POTS+=(--fallback-pot "$run=$pot")
-    done
     python3 "$HERE/make_spine_datamc_templates.py" --spine-xml "$SPINE_XML" --out "$SPINE_TEMPLATES_DIR" \
         --spine-data-tree "$SPINE_DATA_TREE" --systematics "$SPINE_SYST" ${SPINE_POTS[@]+"${SPINE_POTS[@]}"}
 fi
@@ -180,24 +156,14 @@ python3 "$HERE/make_datamc_merge_inputs.py" --templates "${TEMPLATES[@]}" --spin
 
 python3 "$MERGE_DIR/make_overlap_friends.py" --gumple gumple_datamc_merge.xml --spine spine_datamc_merge.xml \
     --config merge_config_datamc.json --gumple-out-base "$MERGED/gumple" --spine-out-base "$MERGED/spine" \
-    --write "$WRITE" --manifest merge_manifest_datamc.json --log merge_datamc.log -j "$JOBS" --no-next-hint ${MERGE_ARGS[@]+"${MERGE_ARGS[@]}"}
+    --write "$WRITE" --manifest merge_manifest_datamc.json --log merge_datamc.log -j "$JOBS" ${MERGE_ARGS[@]+"${MERGE_ARGS[@]}"}
 
 python3 "$HERE/make_sideband_templates.py" --templates "${TEMPLATES[@]}" --manifest merge_manifest_datamc.json \
     --out "$OUT_GUMPLE" "${MAPS[@]}"
 if [ -n "$SPINE_TEMPLATES_DIR" ]; then
-    ### the SPINE templates' data -> the data the merge matched (assumption: that is the right sample);
-    ### specific files before the whole work/ directory
-    SPINE_MAPS=( ${SPINE_EXTRA_MAPS[@]+"${SPINE_EXTRA_MAPS[@]}"}
-        --path-map "work/sbnd_run1_dataaccess.root=$SPINE_WORK/sbnd_run1_data.root"
-        --path-map "work/icarus_run2_dataaccess.root=$SPINE_WORK/icarus_run2_data.root"
-        --path-map "work/icarus_run4_dataaccess.root=$SPINE_WORK/icarus_run4_data.root"
-        --path-map "work/=$SPINE_WORK/" )
-    SPINE_TREES=( ${SPINE_EXTRA_TREES[@]+"${SPINE_EXTRA_TREES[@]}"}
-        --tree-map "events/sbnd_bnblight_full/selected=events/sbnd_bnblight/selected"
-        --tree-map "events/icarus_run2_bnblight_full/selected=events/icarus_bnblight_run2/selected"
-        --tree-map "events/icarus_run4_bnblight_full/selected=events/icarus_bnblight_run4/selected" )
     python3 "$HERE/make_sideband_templates.py" --side spine --templates "${SPINE_TEMPLATES[@]}" \
-        --manifest merge_manifest_datamc.json --out "$OUT_SPINE" "${SPINE_MAPS[@]}" "${SPINE_TREES[@]}"
+        --manifest merge_manifest_datamc.json --out "$OUT_SPINE" ${SPINE_EXTRA_MAPS[@]+"${SPINE_EXTRA_MAPS[@]}"} \
+        ${SPINE_EXTRA_TREES[@]+"${SPINE_EXTRA_TREES[@]}"}
     echo "SPINE-only templates in $OUT_SPINE/SPINE/<directory>/"
 fi
 echo "done: Gumple-only templates in $OUT_GUMPLE/<SEL>/ (plot with plot_datamc_sidebands.sh)"
