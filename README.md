@@ -5,10 +5,9 @@ select, share the systematics they have in common, build the combined fit XMLs, 
 comparisons of the sidebands only one analysis selects.
 
 Requirements: Python 3 (standard library + numpy) and the C++ ROOT that PROfit uses (`root-config` on
-`PATH`). The merge compiles its ROOT helper (`merge/ovl_tool.cxx`) on first use. No uproot is needed,
-except by two optional checks.
+`PATH`). The merge compiles its ROOT helper (`merge/ovl_tool.cxx`) on first use. No uproot is needed.
 
-![merge overview](docs/merge_overview.png)
+![merge overview](merge_overview.png)
 
 ## Layout
 
@@ -16,12 +15,10 @@ except by two optional checks.
 |---|---|
 | `merge/` | the merge (`make_overlap_friends.py` + `ovl_tool.cxx`), the combined XMLs (`build_combined.py`), and `merge_config.json` with everything production-specific |
 | `datamc/` | the Data/MC sideband pipeline (Gumple-only and SPINE-only), its plotting loop and helpers; uses `merge/` |
-| `checks/` | diagnostics: pre-flight checks of combined XMLs, systematics and knob comparisons |
-| `extras/cafpyana_getsyst_patch/` | a reference fix of cafpyana's `getsyst.py` knob labelling; superseded by the fix made in cafpyana itself |
-| `docs/` | the overview diagram |
+| `merge_overview.png` | the overview diagram |
 
-The scripts in `datamc/` and `checks/` find the merge scripts in their own directory, in `../merge`
-(this layout) or in `..`, whichever has them first; `--merge-dir` overrides.
+The scripts in `datamc/` find the merge scripts in their own directory, in `../merge` (this layout) or
+in `..`, whichever has them first; `--merge-dir` overrides.
 
 ## 1. Combined fit
 
@@ -37,9 +34,6 @@ python3 merge/make_overlap_friends.py --gumple GumpleANLNov17.xml --spine spine_
 #    _correlated (overlap in both, correlated statistics)
 python3 merge/build_combined.py --manifest merge_manifest_v7.json -o combined_gumple_spine_v7.xml \
     --config merge/merge_config.json
-
-# 3. before a long fit: will PROfit find every systematic in every file?
-python3 checks/check_combined_xml.py combined_gumple_spine_v7_correlated.xml -j 16
 ```
 
 - **Matching:** within a trigger (run, event), selected entries are paired by reconstructed-vertex
@@ -83,8 +77,6 @@ bash $REPO/datamc/combine_pdfs.sh sideband_plots
 | `make_spine_datamc_templates.py` | SPINE Data/MC templates per run, generated from the SPINE analysis XML |
 | `make_sideband_templates.py` | sideband versions of templates: merged files, `<tree>_ovl` friend, veto on every branch |
 | `plot_datamc_sidebands.sh` | the plotting loop around PROfit (each variable processed once, both modes from PROfit's cache) |
-| `data_coverage.C` | do the two data samples cover the same runs? estimates SPINE's data POT from Gumple's |
-| `find_pot.C` | finds the POT stored in a file (SPINE's data files: `events/<data dir>/POT`) |
 | `combine_pdfs.sh` | merges the plot PDFs of a directory (pypdf, qpdf, pdfunite, gs or pdftk) |
 
 - **Vetoes:** Gumple-only is `weight_2="(ovl_spine == 0) * (ovl_gump != 0)"`, SPINE-only is
@@ -98,21 +90,8 @@ bash $REPO/datamc/combine_pdfs.sh sideband_plots
 - **POT:** each generated SPINE template's detector POT is SPINE's own data exposure, read from its data
   file (`--spine-pot` overrides; the Gumple data template's POT is only a fallback). The data enters
   unscaled and the MC is scaled to it.
-- **Assumption:** SPINE's on-beam data and Gumple's cover the same runs. `data_coverage.C` checks it;
-  data events from runs only one sample contains would look non-overlapping.
-
-## 3. Checks
-
-| file | question |
-|---|---|
-| `check_combined_xml.py` | does every MCFile carry every systematic PROfit will require (PROfit's own rule)? |
-| `compare_systematics.py` | which systematics only one analysis has; which common ones vary different samples |
-| `compare_knob.C` | does a knob agree between the analyses on matched events? |
-| `knob_sign.C` | which way does a knob's +1 point move the nu / nubar weights? |
-| `caf_knobs.C` | the stored knob value of every universe in a CAF (no CAF libraries needed) |
-| `check_caf_knobs.py` | the same from the event weights, inferring the order where the stored values are unreadable (needs uproot) |
-| `check_ovl.C` | how much a wrong `_ovl` friend changed a result |
-| `tree_usage.py` | how much of the merge's copied data PROfit actually reads (needs uproot) |
+- **Assumption:** SPINE's on-beam data and Gumple's cover the same runs; data events from runs only one
+  sample contains would look non-overlapping.
 
 ## Generated files
 
