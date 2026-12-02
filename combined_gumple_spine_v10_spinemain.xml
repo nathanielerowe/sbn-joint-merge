@@ -1,0 +1,2094 @@
+<?xml version="1.0" ?>
+<!--
+ Combined Gumple + SPINE XML, built by build_combined.py from GumpleANLNov17.xml and
+ spine_icarus_combined.xml (merge of 2026-12-02 21:21:54).
+ Overlap: selected by both -> counted once, in the SPINE channel (Gumple branches: weight_2="(ovl_spine == 0)";
+ DetVar response from the full Gumple selection, applied to the Gumple-only remainder)
+ Same interaction: same trigger and reconstructed vertices within 5.0 cm.
+ Common systematics: 102 shared knobs,
+ 1 split (splines correlated 0.99, covariances uncorrelated).
+-->
+
+<mode name="nu" />
+<detector name="SBND"   pot="1e20"/>
+<detector name="ICARUS" pot="5e20"/>
+
+<model tag="numudis">
+    <rule index="0" name="No Osc"/>
+    <rule index="1" name="Numu Dis"/>
+    <parameter name="L/E" variable_index="1"/>
+</model>
+
+<channel name="numu1p" unit="Reconstructed Neutrino Energy [GeV]">
+    <bins2D unit="RecoE;del_p" edgesx="0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.5" edgesy="0.0 0.3 0.6"/>
+    <bins unit = "True L/E" min="0" max="2.5" nbins="200" plot="false"/>
+    <bins unit="True E [GeV]" min="0.3" max="3.0" nbins="20"  plot="false"/>
+    <bins unit="RecoE" edges="0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.5" plot="false"/>
+    <subchannel name="intime" plotname="In Time Cosmics" color="#500000"/>
+    <subchannel name="dirt" plotname="Dirt" color="#CC5500"/>
+    <subchannel name="Run2dirt" plotname="Run 2 Dirt" color="#CC5500"/>
+    <subchannel name="Run4dirt" plotname="Run 4 Dirt" color="#CC5500"/>
+    <subchannel name="cvbkgcosmic" plotname="Out of Time Cosmics" color="#c89648"/>
+    <subchannel name="cvbkgnotcosmic" plotname="Other (Non-Cosmic)" color="#c89654"/>
+    <subchannel name="cvbkg" plotname="Other" color="#c89648"/>
+    <subchannel name="cvothernc" plotname="OtherNC" color="#A4459F"/>
+    <subchannel name="cvnumunc" plotname="NuMuNC" color="#95af8b"/>
+    <subchannel name="cvcc" plotname="#nu_{#mu}CC" color="#5579ed"/>
+</channel>
+<channel name="numuMP" unit="Reconstructed Neutrino Energy [GeV]">
+    <bins unit="RecoE" edges="0.3 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.05 1.10 1.25 1.5"/>
+    <bins unit = "True L/E" min="0" max="2.5" nbins="200" plot="false"/>
+    <bins unit="True E [GeV]" min="0.3" max="3.0" nbins="20"  plot="false"/>
+    <bins unit="RecoE" edges="0.3 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.05 1.10 1.25 1.5" plot="false"/>
+    <subchannel name="intime" plotname="In Time Cosmics" color="#500000"/>
+    <subchannel name="dirt" plotname="Dirt" color="#CC5500"/>
+    <subchannel name="Run2dirt" plotname="Run 2 Dirt" color="#CC5500"/>
+    <subchannel name="Run4dirt" plotname="Run 4 Dirt" color="#CC5500"/>
+    <subchannel name="cvbkgcosmic" plotname="Out of Time Cosmics" color="#c89648"/>
+    <subchannel name="cvbkgnotcosmic" plotname="Other (Non-Cosmic)" color="#c89654"/>
+    <subchannel name="cvbkg" plotname="Other" color="#c89648"/>
+    <subchannel name="cvothernc" plotname="OtherNC" color="#A4459F"/>
+    <subchannel name="cvnumunc" plotname="NuMuNC" color="#95af8b"/>
+    <subchannel name="cvcc" plotname="#nu_{#mu}CC" color="#5579ed"/>
+</channel>
+
+<channel name="ccqelike" unit="Reconstructed Neutrino Energy [GeV]">
+
+    <bins2D unit="RecoE;pn" edgesx="0.3 0.4 0.46 0.52 0.58 0.64 0.70 0.76 0.82 0.88 0.94 1.0 1.06 1.13 1.2 1.3 1.5" edgesy="0.0 0.25 0.55 1.0"/>
+    <bins unit="True L/E"     min="0.0" max="3.0" nbins="300" plot="false"/>
+    <bins unit="True E [GeV]" min="0.3" max="3.0" nbins="20"  plot="false"/>
+    <bins unit="RecoE" edges="0.3 0.4 0.46 0.52 0.58 0.64 0.7 0.76 0.82 0.88 0.94 1.0 1.06 1.13 1.2 1.3 1.5" plot="false"/>
+
+    <subchannel name="intime"  plotname="Intime Cosmics" color="#FBBC04"/>
+    <subchannel name="cos"     plotname="Cosmics"        color="#E37400"/>
+    <subchannel name="nc"      plotname="NC"             color="#FF6961"/>
+    <subchannel name="nuecc"   plotname="#nu_e CC"       color="#47ffed"/>
+    <subchannel name="othercc" plotname="Other #nu CC"   color="#03fc3d"/>
+    <subchannel name="target"  plotname="Target"         color="#99CCFF"/>
+
+</channel>
+
+<channel name="nproton" unit="Reconstructed Neutrino Energy [GeV]">
+
+    <bins unit="RecoE" edges="0.4 0.5 0.59 0.67 0.75 0.83 0.91 0.99 1.07 1.16 1.26 1.37 1.5 1.7 2.0"/>
+    <bins unit="True L/E"     min="0.0" max="3.0" nbins="300" plot="false"/>
+    <bins unit="True E [GeV]" min="0.3" max="3.0" nbins="20"  plot="false"/>
+    <bins unit="RecoE" edges="0.4 0.5 0.59 0.67 0.75 0.83 0.91 0.99 1.07 1.16 1.26 1.37 1.5 1.7 2.0" plot="false"/>
+
+    <subchannel name="intime"  plotname="Intime Cosmics" color="#FBBC04"/>
+    <subchannel name="cos"     plotname="Cosmics"        color="#E37400"/>
+    <subchannel name="nc"      plotname="NC"             color="#FF6961"/>
+    <subchannel name="nuecc"   plotname="#nu_e CC"       color="#47ffed"/>
+    <subchannel name="othercc" plotname="Other #nu CC"   color="#03fc3d"/>
+    <subchannel name="target"  plotname="Target"         color="#99CCFF"/>
+
+</channel>
+
+<HistVarFiles>
+
+    <!-- Gain Variation -->
+    <HistVarSection name="Gain_sbnd_Run1">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="GainHigh_sbnd_Run1" knobval="-2.5"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="GainLow_sbnd_Run1" knobval="2.5"/>
+    </HistVarSection>
+
+    <!-- SCE: Space Charge Effect -->
+    <HistVarSection name="SCE_sbnd_Run1">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="SCE0x_sbnd_Run1" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="SCE2x_sbnd_Run1" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="SCE_icarus_Run2">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="SCE0x_icarus_Run2" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="SCE2x_icarus_Run2" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="SCE_icarus_Run4">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="SCE0x_icarus_Run4" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="SCE2x_icarus_Run4" knobval="1"/>
+    </HistVarSection>
+
+    <!-- Trigger Emulation -->
+    <HistVarSection name="TriggerEmulation_sbnd_Run1">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="TriggerEmulationM1_sbnd_run1" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="TriggerEmulationP1_sbnd_run1" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="TriggerEmulation_icarus_Run2">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="TriggerEmulationM1_icarus_run2" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="TriggerEmulationP1_icarus_run2" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="TriggerEmulation_icarus_Run4">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="TriggerEmulationM1_icarus_run4" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="TriggerEmulationP1_icarus_run4" knobval="1"/>
+    </HistVarSection>
+
+    <!-- Toroid Calibration -->
+    <HistVarSection name="ToroidCalibration_sbnd_Run1">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ToroidCalibration_generic_RunX" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="ToroidCalibration_icarus_Run2">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ToroidCalibration_generic_RunX" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="ToroidCalibration_icarus_Run4">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ToroidCalibration_generic_RunX" knobval="1"/>
+    </HistVarSection>
+
+    <!-- Protons Missing the Target -->
+    <HistVarSection name="ProtonMiss_sbnd_Run1">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ProtonMissLow_generic_RunX" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ProtonMissHigh_generic_RunX" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="ProtonMiss_icarus_Run2">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ProtonMissLow_generic_RunX" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ProtonMissHigh_generic_RunX" knobval="1"/>
+    </HistVarSection>
+    <HistVarSection name="ProtonMiss_icarus_Run4">
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ProtonMissLow_generic_RunX" knobval="-1"/>
+        <variation filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" histname="ProtonMissHigh_generic_RunX" knobval="1"/>
+    </HistVarSection>
+
+</HistVarFiles>
+
+<variation_list>
+
+    <!--
+    Here we configure statistical uncertainties. These are Poissonian
+    uncertainties due to the finite number of MC (or off-beam data) signal
+    candidates in each bin. This should always be included.
+    -->
+    <allowlist type="mcstat" plotname="MC Stats" tag="stat,MC Stats">mcstat</allowlist>
+    
+    <!--
+    Interaction Model Systematics (AR23+ Interaction Model)
+    -->
+
+    <!-- Quasi-Elastic Model -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="VecFFCCQEshape" tag="Cross-Section-QE">shared_GENIEReWeight_SBN_v1_multisigma_VecFFCCQEshape</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CoulombCCQE" tag="Cross-Section-QE">shared_GENIEReWeight_SBN_v1_multisigma_CoulombCCQE</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="SF_q0bin0" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin0</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="SF_q0bin1" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="SF_q0bin2" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="SF_q0bin3" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin3</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="SF_q0bin4" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin4</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="HF_q0bin0" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin0</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="HF_q0bin1" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="HF_q0bin2" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="HF_q0bin3" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin3</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="HF_q0bin4" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin4</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CRPA_q0bin0" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin0</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CRPA_q0bin1" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CRPA_q0bin2" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CRPA_q0bin3" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin3</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CRPA_q0bin4" tag="Cross-Section-QE">shared_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin4</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="QEIntf_dial0" tag="Cross-Section-QE">shared_QEInterference_SBN_v3_QEIntf_dial_0</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="QEIntf_dial1" tag="Cross-Section-QE">shared_QEInterference_SBN_v3_QEIntf_dial_1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="QEIntf_dial2" tag="Cross-Section-QE">shared_QEInterference_SBN_v3_QEIntf_dial_2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="QEIntf_dial3" tag="Cross-Section-QE">shared_QEInterference_SBN_v3_QEIntf_dial_3</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="QEIntf_dial4" tag="Cross-Section-QE">shared_QEInterference_SBN_v3_QEIntf_dial_4</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="QEIntf_dial5" tag="Cross-Section-QE">shared_QEInterference_SBN_v3_QEIntf_dial_5</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MvAZExp_b1" tag="Cross-Section-QE">shared_ZExpPCAWeighter_SBN_v3_MvA_b1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MvAZExp_b2" tag="Cross-Section-QE">shared_ZExpPCAWeighter_SBN_v3_MvA_b2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MvAZExp_b3" tag="Cross-Section-QE">shared_ZExpPCAWeighter_SBN_v3_MvA_b3</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MvAZExp_b4" tag="Cross-Section-QE">shared_ZExpPCAWeighter_SBN_v3_MvA_b4</allowlist>
+
+    <!-- Meson Exchange Currents -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="NormCCMEC" tag="Cross-Section-MEC">shared_GENIEReWeight_SBN_v1_multisigma_NormCCMEC</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="NormNCMEC" tag="Cross-Section-MEC">shared_GENIEReWeight_SBN_v1_multisigma_NormNCMEC</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="DecayAngMEC" tag="Cross-Section-MEC">shared_GENIEReWeight_SBN_v1_multisigma_DecayAngMEC</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="ValMECResponse_q0bin0" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin0</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="ValMECResponse_q0bin1" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="ValMECResponse_q0bin2" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="ValMECResponse_q0bin3" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin3</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MarMECResponse_q0bin0" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin0</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MarMECResponse_q0bin1" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin1</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MarMECResponse_q0bin2" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin2</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MarMECResponse_q0bin3" tag="Cross-Section-MEC">shared_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin3</allowlist>
+
+    <!-- Resonant Interactions -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MaCCRES" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_MaCCRES</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MvCCRES" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_MvCCRES</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MaNCRES" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_MaNCRES</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MvNCRES" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_MvNCRES</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="ThetaDelta2Npi" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_Theta_Delta2Npi</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="ThetaDelta2NRad" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_ThetaDelta2NRad</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="RDecBR1eta" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_RDecBR1eta</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="RDecBR1gamma" tag="Cross-Section-RES">shared_GENIEReWeight_SBN_v1_multisigma_RDecBR1gamma</allowlist>
+
+    <!-- Non-Resonant Background (carried over from AR23 unchanged) -->
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvpCC1pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvpCC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvpCC2pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvpCC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvpNC1pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvpNC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvpNC2pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvpNC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvnCC1pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvnCC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvnCC2pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvnCC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvnNC1pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvnNC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvnNC2pi" tag="Cross-Section-NonRES-nu">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvnNC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarpCC1pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpCC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarpCC2pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpCC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarpNC1pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpNC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarpNC2pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpNC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarnCC1pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnCC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarnCC2pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnCC2pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarnNC1pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnNC1pi</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" plotname="NonRESBGvbarnNC2pi" tag="Cross-Section-NonRES-nubar">shared_GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnNC2pi</allowlist>
+
+    <!-- Deep Inelastic Scattering -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="AhtBY" tag="Cross-Section-DIS">shared_GENIEReWeight_SBN_v1_multisigma_AhtBY</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="BhtBY" tag="Cross-Section-DIS">shared_GENIEReWeight_SBN_v1_multisigma_BhtBY</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CV1uBY" tag="Cross-Section-DIS">shared_GENIEReWeight_SBN_v1_multisigma_CV1uBY</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="CV2uBY" tag="Cross-Section-DIS">shared_GENIEReWeight_SBN_v1_multisigma_CV2uBY</allowlist>
+
+    <!-- Coherent Pion Production -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="NormCCCOH" tag="Cross-Section-COH">shared_GENIEReWeight_SBN_v1_multisigma_NormCCCOH</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="NormNCCOH" tag="Cross-Section-COH">shared_GENIEReWeight_SBN_v1_multisigma_NormNCCOH</allowlist>
+
+    <!-- Neutral Current Elastic Scattering -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MaNCEL" tag="Cross-Section-NCEL">shared_GENIEReWeight_SBN_v1_multisigma_MaNCEL</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="EtaNCEL" tag="Cross-Section-NCEL">shared_GENIEReWeight_SBN_v1_multisigma_EtaNCEL</allowlist>
+
+    <!-- Final State Interactions -->
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MFP_pi" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v1_multisigma_MFP_pi</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrCEx_pi" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v1_multisigma_FrCEx_pi</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrInel_pi" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v1_multisigma_FrInel_pi</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrAbs_pi" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v1_multisigma_FrAbs_pi</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrPiProd_pi" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v1_multisigma_FrPiProd_pi</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MFPLoE_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_MFPLoE_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MFPM1E_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_MFPM1E_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MFPM2E_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_MFPM2E_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="MFPHiE_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_MFPHiE_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrG4LoE_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrG4LoE_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrG4M1E_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrG4M1E_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrG4M2E_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrG4M2E_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrG4HiE_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrG4HiE_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrINCLLoE_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrINCLLoE_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrINCLM1E_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrINCLM1E_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrINCLM2E_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrINCLM2E_N</allowlist>
+    <allowlist type="spline"  apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="FrINCLHiE_N" tag="Cross-Section-FSI">shared_GENIEReWeight_SBN_v3_FrINCLHiE_N</allowlist>
+
+    <!--
+    Here we configure flux systematics. These correspond to uncertainties in
+    the neutrino flux prediction, which comes from a variety of sources.
+    Broadly, we have two major categories of flux systematics:
+        - Hadron production systematics: these correspond to uncertainties in
+        hadron production cross sections, which affect how many pions and kaons
+        are produced in the target and hence how many neutrinos are produced from
+        their decays.
+        - Beamline systematics: these correspond to uncertainties in the beamline
+        configuration, such as the horn current and skin depth of the current in
+        the horn. These affect how the hadrons are focused and hence the
+        resulting neutrino flux.
+    -->
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_expskin_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_horncurrent_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_nucleoninexsec_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_nucleonqexsec_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_nucleontotxsec_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_pioninexsec_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_pionqexsec_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_piontotxsec_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_piplus_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_piminus_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_kplus_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_kminus_Flux</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" tag="Flux">shared_kzero_Flux</allowlist>
+
+    <!-- G4 Systematics -->
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="G4piminus" tag="G4">shared_reinteractions_piminus_Geant4</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="(numu.*_cv.*|_(target|othercc|nuecc|nc)$)" binning="var0" plotname="G4piplus" tag="G4">shared_reinteractions_piplus_Geant4</allowlist>
+    <allowlist type="covariance" apply_to_subchannel="_(target|othercc|nuecc|nc)$" binning="var0" plotname="G4proton" tag="G4">reinteractions_proton_Geant4</allowlist>
+
+    <!--
+    Here we configure normalization systematics. We have two types of norms:
+        - Flux normalization systematics: these correspond to an overall 2%
+        uncertainty on the POT delivered by AD to the beam, as referenced in the
+        MiniBooNE results.
+        - Fiducial volume systematics: these correspond to a 1% uncertainty in the
+        volume (the amount of "stuff") in the detector that neutrinos can
+        interact with.
+        - CORSIKA systematic: a simple 30% uncertainty on the out-of-time cosmic
+        background, which is based on the CORSIKA simulation. This is assessed only
+        for SBND because ICARUS uses overlays for cosmic background estimation.
+    -->
+    <allowlist type="norm" binning="var0" plotname="CORSIKA"           tag="Cosmic Background Normalization">nu_SBND_(ccqelike|nproton)_cos:0.30</allowlist>
+    
+    <!--
+    Detector-response systematics
+    -->
+
+    <!-- Gain -->
+    <!-- <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       name="Gain_sbnd_Run1"  xvar="var3" binning="var0" mirror="false" plotname="Gain SBND"       tag="Detector Systematics"></allowlist> -->
+
+    <!-- Charge-scale -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="ChargeScale15_sbnd_Run1"          xvar="var3" binning="var0" plotname="ChargeScale SBND"             tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="ChargeScale_icarus_Run2"          xvar="var3" binning="var0" plotname="ChargeScale ICARUS Run2"      tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="ChargeScale_icarus_Run4"          xvar="var3" binning="var0" plotname="ChargeScale ICARUS Run4"      tag="Detector Systematics"></allowlist>
+
+    <!-- SCE (Space Charge Effect) -->
+    <!-- <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       name="SCE_sbnd_Run1" xvar="var3" binning="var0" mirror="false" plotname="SCE SBND"          tag="Detector Systematics"></allowlist> -->
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="SCE_icarus_Run2" xvar="var3" binning="var0" mirror="false" plotname="SCE ICARUS Run2" tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="SCE_icarus_Run4" xvar="var3" binning="var0" mirror="false" plotname="SCE ICARUS Run4" tag="Detector Systematics"></allowlist>
+
+    <!-- Trigger Emulation -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       name="TriggerEmulation_sbnd_Run1"   xvar="var3" binning="var0" mirror="false" plotname="Trigger Emulation SBND"        tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="TriggerEmulation_icarus_Run2" xvar="var3" binning="var0" mirror="false" plotname="Trigger Emulation ICARUS Run2" tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="TriggerEmulation_icarus_Run4" xvar="var3" binning="var0" mirror="false" plotname="Trigger Emulation ICARUS Run4" tag="Detector Systematics"></allowlist>
+
+    <!-- WireMod X-ThetaXW -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="WireModxThetaXW_sbnd_Run1"        xvar="var3" binning="var0" plotname="WireMod xThetaXW SBND"        tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="WireModxThetaXW_icarus_Run2"      xvar="var3" binning="var0" plotname="WireMod xThetaXW ICARUS Run2" tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="WireModxThetaXW_icarus_Run4"      xvar="var3" binning="var0" plotname="WireMod xThetaXW ICARUS Run4" tag="Detector Systematics"></allowlist>
+
+    <!-- WireMod Y-Z -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="MattModYZ_sbnd_Run1"              xvar="var3" binning="var0" plotname="MattMod yz SBND"              tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="WireModYZ_icarus_Run2"            xvar="var3" binning="var0" plotname="WireMod yz ICARUS Run2"       tag="Detector Systematics"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="WireModYZ_icarus_Run4"            xvar="var3" binning="var0" plotname="WireMod yz ICARUS Run4"       tag="Detector Systematics"></allowlist>
+    
+    <!-- Toroid Calibration -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       name="ToroidCalibration_sbnd_Run1"   xvar="var3" binning="var0" mirror="false" plotname="Toroid Calibration SBND"         tag="POT Normalization"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="ToroidCalibration_icarus_Run2" xvar="var3" binning="var0" mirror="false" plotname="Toroid Calibration ICARUS Run 2" tag="POT Normalization"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="ToroidCalibration_icarus_Run4" xvar="var3" binning="var0" mirror="false" plotname="Toroid Calibration ICARUS Run 4" tag="POT Normalization"></allowlist>
+
+    <!-- Protons Missing the Target -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       name="ProtonMiss_sbnd_Run1"   xvar="var3" binning="var0" mirror="false" plotname="Proton Missing SBND"         tag="POT Normalization"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="ProtonMiss_icarus_Run2" xvar="var3" binning="var0" mirror="false" plotname="Proton Missing ICARUS Run 2" tag="POT Normalization"></allowlist>
+    <allowlist type="hist1d" apply_to_subchannel="_ICARUS_(ccqelike|nproton)_" name="ProtonMiss_icarus_Run4" xvar="var3" binning="var0" mirror="false" plotname="Proton Missing ICARUS Run 4" tag="POT Normalization"></allowlist>
+
+    <!-- SBND DENT Systematic -->
+    <allowlist type="hist1d" apply_to_subchannel="_SBND_(ccqelike|nproton)_"       filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="DENT_sbnd_Run1"        xvar="var3" binning="var0" plotname="DENT SBND"        tag="Detector Systematics"></allowlist>
+
+
+
+
+    <!-- Binding energy, SHARED across SBND and both ICARUS runs. -->
+    <allowlist type="hist1d" apply_to_subchannel="_(target|othercc|nuecc|nc)$" filename="/flare/neutrinoGPU/nupur/spineosc_analysis/work/detsys_main.root" name="BindingEnergy_SBN" xvar="var3" binning="var0" restrict="0, 1" mirror="false" plotname="Binding Energy" tag="Nuclear-Model"></allowlist>
+
+
+    <!-- Gumple-only and split knobs -->
+    <allowlist name="BIND" apply_to_subchannel="numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="Bind" tag="OtherXSec" />
+    <allowlist type="covariance" tag="G4" apply_to_subchannel="numu.*_cv.*" plotname="G4proton (Gumple)">multisim_reinteractions_proton_Geant4</allowlist>
+    <allowlist type="norm" tag="SBND Det" plotname="Corsika Unc">nu_SBND_numu.*_cvbkgcosmic:0.1</allowlist>
+    <allowlist type="norm" tag="SBND Det" plotname="SBND Dirt">nu_SBND_numu.*_dirt:1.0</allowlist>
+    <allowlist name="Gain_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="SBNDGain" tag="SBND Det" />
+    <allowlist name="Smear_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" inflate="2" plotname="SBNDSmear" tag="SBND Det" />
+    <allowlist name="Trigger_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="SBND Trig Eff" tag="SBND Det" />
+    <allowlist name="Alpha_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="SBNDAlpha" tag="SBND Det" />
+    <allowlist name="Beta_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="SBNDBeta" tag="SBND Det" />
+    <allowlist name="R_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="SBNDR" tag="SBND Det" />
+    <allowlist name="WM-Xtheta_xw_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="SBND XThetaXW" tag="SBND Det" />
+    <allowlist name="WM-YZ_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="SBND YZ" tag="SBND Det" />
+    <allowlist name="Dent_sbnd" apply_to_subchannel="nu_SBND_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="DENT" tag="SBND Det" />
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT SBND Run1 p1 Toroid">multisigma_SBNDRun1p1_POTToroid</allowlist>
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT SBND Run1 p1 FOM">multisigma_SBNDRun1p1_POTFOM</allowlist>
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT SBND Run1 p2 Toroid">multisigma_SBNDRun1p2_POTToroid</allowlist>
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT SBND Run1 p2 FOM">multisigma_SBNDRun1p2_POTFOM</allowlist>
+    <allowlist type="norm" tag="ICARUS Run 2 Det" plotname="ICARUSRun2 Dirt">nu_ICARUS_numu.*_Run2dirt:1.0</allowlist>
+    <allowlist name="SCE_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 SCE" tag="ICARUS Run 2 Det" />
+    <allowlist name="Smear_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUSRun2Smear" tag="ICARUS Run 2 Det" />
+    <allowlist name="BiasdEdx_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUSRun2Bias" tag="ICARUS Run 2 Det" />
+    <allowlist name="Gain_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="ICARUSRun2Gain" tag="ICARUS Run 2 Det" />
+    <allowlist name="Trigger_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="ICARUSRun2 Trig Eff" tag="ICARUS Run 2 Det" />
+    <allowlist name="WM-Xtheta_xw_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 XThetaXW" tag="ICARUS Run 2 Det" />
+    <allowlist name="WM-YZ_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run2 YZ" tag="ICARUS Run 2 Det" />
+    <allowlist name="z0_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 Trk Split Z=0" tag="ICARUS Run 2 Det" />
+    <allowlist name="ECathode_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 Trk Split East Cathode" tag="ICARUS Run 2 Det" />
+    <allowlist name="WCathode_icarus2" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 Trk Split West Cathode" tag="ICARUS Run 2 Det" />
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT ICARUS Run2 Toroid">multisigma_ICARUSRun2_POTToroid</allowlist>
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT ICARUS Run2 FOM">multisigma_ICARUSRun2_POTFOM</allowlist>
+    <allowlist type="norm" tag="ICARUS Run 4 Det" plotname="ICARUSRun4 Dirt">nu_ICARUS_numu.*_Run4dirt:1.0</allowlist>
+    <allowlist name="SCE_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 4 SCE" tag="ICARUS Run 4 Det" />
+    <allowlist name="Smear_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUSRun4Smear" tag="ICARUS Run 4 Det" />
+    <allowlist name="BiasdEdx_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUSRun4Bias" tag="ICARUS Run 4 Det" />
+    <allowlist name="Gain_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="ICARUSRun4Gain" tag="ICARUS Run 4 Det" />
+    <allowlist name="Trigger_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="ICARUSRun4 Trig Eff" tag="ICARUS Run 4 Det" />
+    <allowlist name="WM-Xtheta_xw_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 4 XThetaXW" tag="ICARUS Run 4 Det" />
+    <allowlist name="WM-YZ_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run4 YZ" tag="ICARUS Run 4 Det" />
+    <allowlist name="z0_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 4 Trk Split Z=0" tag="ICARUS Run 4 Det" />
+    <allowlist name="ECathode_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 4 Trk Split East Cathode" tag="ICARUS Run 4 Det" />
+    <allowlist name="WCathode_icarus4" apply_to_subchannel="nu_ICARUS_numu.*_cv.*" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 4 Trk Split West Cathode" tag="ICARUS Run 4 Det" />
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT ICARUS Run4 Toroid">multisigma_ICARUSRun4_POTToroid</allowlist>
+    <allowlist type="spline" tag="POT" apply_to_subchannel="numu.*_cv.*" plotname="POT ICARUS Run4 FOM">multisigma_ICARUSRun4_POTFOM</allowlist>
+</variation_list>
+
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/SBNDMCCV_*sbruce_fakedata.root" scale = "1.0" pot="5.137e20">
+    <friend treename="multisigmaTree" />
+    <friend treename="fakedataTree" />
+    <friend treename="multisimTree" />
+    <friend treename="multisigmaTree_sbn" />
+    <friend treename="multisimTree_sbn" />
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numu1p_cvcc"
+        model_rule            = "1"
+        additional_weight     = "(!true_isnc)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+        <variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numu1p_cvnumunc"
+        model_rule            = "1"
+        additional_weight     = "(true_isnc == 1)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numu1p_cvothernc"
+        model_rule            = "0"
+        additional_weight     = "(true_isnc == 1)*(true_pdg != 14 & true_pdg != -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numu1p_cvbkgcosmic"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1) & (true_iscosmic == 1))*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numu1p_cvbkgnotcosmic"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1) & !(true_iscosmic == 1))*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/SBND_SpringBNBOffData_sbruce_fakedata.root" scale = "1.0" pot="3.894e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numu1p_intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/SBND_SpringLowEMC_sbruce_fakedata.root" scale = "1.0" pot="3.509e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)" incl_systematics="false"
+        associated_subchannel = "nu_SBND_numu1p_dirt"
+        model_rule            = "0"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/ICARUSRun2_SpringMCOverlay_rewgt_*sbruce_fakedata.root" scale = "0.364" pot="1.156e21">
+    <friend treename="multisigmaTree" />
+    <friend treename="fakedataTree" />
+    <friend treename="multisimTree" />
+    <friend treename="multisigmaTree_sbn" />
+    <friend treename="multisimTree_sbn" />
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvcc"
+        model_rule            = "1"
+        additional_weight     = "(!true_isnc)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+        <variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvnumunc"
+        model_rule            = "1"
+        additional_weight     = "(true_isnc == 1)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvothernc"
+        model_rule            = "0"
+        additional_weight     = "(true_isnc == 1)*(true_pdg != 14 & true_pdg != -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvbkg"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1))*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/ICARUS_SpringRun2BNBOff_unblind_sbruce_fakedata.root" scale = "0.364" pot="1.713e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/ICARUSRun2_Spring_Overlay_Dirt_sbruce_fakedata.root" scale = "0.364" pot="1.319e21">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)" incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_numu1p_Run2dirt"
+        model_rule            = "0"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/ICARUSRun4_SpringMCOverlay_rewgt_*_sbruce_fakedata.root" scale = "0.634" pot="2.177e21">
+    <friend treename="multisigmaTree" />
+    <friend treename="fakedataTree" />
+    <friend treename="multisimTree" />
+    <friend treename="multisigmaTree_sbn" />
+    <friend treename="multisimTree_sbn" />
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvcc"
+        model_rule            = "1"
+        additional_weight     = "(!true_isnc)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+        <variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvnumunc"
+        model_rule            = "1"
+        additional_weight     = "(true_isnc == 1)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvothernc"
+        model_rule            = "0"
+        additional_weight     = "(true_isnc == 1)*(true_pdg != 14 & true_pdg != -14)*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_cvbkg"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1))*cvwgt"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/ICARUS_SpringRun4BNBOff_unblind_sbruce_fakedata.root" scale = "0.634" pot="3.594e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numu1p_intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/GUMP/FD/ICARUSRun4_Spring_Overlay_Dirt_sbruce_fakedata.root" scale = "0.634" pot="1.671e21">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)" incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_numu1p_Run4dirt"
+        model_rule            = "0"
+        >
+        <variable2D>nu_E_calo;del_p</variable2D>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/SBNDMCCV_*sbruce_fakedata.root" scale = "1.0" pot="5.137e20">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <friend treename="fakedataTree" />
+    <friend treename="multisigmaTree_sbn" />
+    <friend treename="multisimTree_sbn" />
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numuMP_cvcc"
+        model_rule            = "1"
+        additional_weight     = "(!true_isnc)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+        <variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numuMP_cvnumunc"
+        model_rule            = "1"
+        additional_weight     = "(true_isnc == 1)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numuMP_cvothernc"
+        model_rule            = "0"
+        additional_weight     = "(true_isnc == 1)*(true_pdg != 14 & true_pdg != -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numuMP_cvbkgcosmic"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1) & (true_iscosmic == 1))*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numuMP_cvbkgnotcosmic"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1) & !(true_iscosmic == 1))*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/SBND_SpringBNBOffData_sbruce_fakedata.root" scale = "1.0" pot="3.894e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_SBND_numuMP_intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/SBND_SpringLowEMC_sbruce_fakedata.root" scale = "1.0" pot="3.509e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)" incl_systematics="false"
+        associated_subchannel = "nu_SBND_numuMP_dirt"
+        model_rule            = "0"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/ICARUSRun2_SpringMCOverlay_rewgt*_sbruce_fakedata.root" scale = "0.364" pot="1.156e21">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <friend treename="fakedataTree" />
+    <friend treename="multisigmaTree_sbn" />
+    <friend treename="multisimTree_sbn" />
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvcc"
+        model_rule            = "1"
+        additional_weight     = "(!true_isnc)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+        <variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvnumunc"
+        model_rule            = "1"
+        additional_weight     = "(true_isnc == 1)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvothernc"
+        model_rule            = "0"
+        additional_weight     = "(true_isnc == 1)*(true_pdg != 14 & true_pdg != -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvbkg"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1))*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/ICARUS_SpringRun2BNBOff_unblind_sbruce_fakedata.root" scale = "0.364" pot="1.713e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/ICARUSRun2_Spring_Overlay_Dirt_sbruce_fakedata.root" scale = "0.364" pot="1.319e21">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)" incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_numuMP_Run2dirt"
+        model_rule            = "0"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/ICARUSRun4_SpringMCOverlay_rewgt_*_sbruce_fakedata.root" scale = "0.634" pot="2.177e21">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <friend treename="fakedataTree" />
+    <friend treename="multisigmaTree_sbn" />
+    <friend treename="multisimTree_sbn" />
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvcc"
+        model_rule            = "1"
+        additional_weight     = "(!true_isnc)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+        <variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvnumunc"
+        model_rule            = "1"
+        additional_weight     = "(true_isnc == 1)*(true_pdg == 14 || true_pdg == -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvothernc"
+        model_rule            = "0"
+        additional_weight     = "(true_isnc == 1)*(true_pdg != 14 & true_pdg != -14)*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>baseline/(nu_E*1000.0)</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_cvbkg"
+        model_rule            = "0"
+        additional_weight     = "(!((true_isnc != 1)*(true_pdg == 14 || true_pdg == -14)) & !(true_isnc == 1))*cvwgt"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>nu_E</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/ICARUS_SpringRun4BNBOff_unblind_sbruce_fakedata.root" scale = "0.634" pot="3.594e20">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)"
+        associated_subchannel = "nu_ICARUS_numuMP_intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/gumple/MAPLEMP/FD/ICARUSRun4_Spring_Overlay_Dirt_sbruce_fakedata.root" scale = "0.634" pot="1.671e21">
+    <friend treename="SelectedEvents_ovl" />
+    <branch weight_2="(ovl_spine == 0)" incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_numuMP_Run4dirt"
+        model_rule            = "0"
+        >
+        <variable>nu_E_calo</variable>
+	<variable>1.0</variable>
+        <variable>0</variable>
+        <variable>nu_E_calo</variable>
+    </branch>
+</MCFile>
+
+<DetVarFiles>
+
+	<!-- ===== numu1p channel (GUMP trees) ===== -->
+
+	<!-- SBND: WM-Xtheta_xw_sbnd, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_WMXThetaXWNominal_sbruce.root" pot="1" />
+		<variation name="WM-Xtheta_xw_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_SBND_numu1p_cvcc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvothernc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- SBND: WM-YZ_sbnd, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_WMYZNominal_sbruce.root" pot="1" />
+		<variation name="WM-YZ_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_WMYZ_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_SBND_numu1p_cvcc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvothernc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- SBND: Dent_sbnd, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_DENTNominal_sbruce.root" pot="1" />
+		<variation name="Dent_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_DENT_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_SBND_numu1p_cvcc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvothernc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- SBND: variations derived from the unmatched CV (BIND is one knob shared by all detectors) -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_BINDNominal_sbruce.root" pot="1" />
+		<variation name="BIND" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_BIND_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_GainHi_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_GainLow_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Smear_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Alpha_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_EMBAlphap_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Alpha_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_EMBAlpham_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Beta_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_EMBBetap_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Beta_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_EMBBetam_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="R_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_EMBRp_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="R_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/SBND_EMBRm_sbruce.root" pot="1" knobval="-1"/>
+
+		<subchannel>nu_SBND_numu1p_cvcc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvothernc</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numu1p_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: SCE_icarus2, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_SCENominal_sbruce.root" pot="1" />
+		<variation name="SCE_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_SCE_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: WM-Xtheta_xw_icarus2, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_WMXThetaXWNominal_sbruce.root" pot="1" />
+		<variation name="WM-Xtheta_xw_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: WM-YZ_icarus2, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_WMYZNominal_sbruce.root" pot="1" />
+		<variation name="WM-YZ_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_WMYZ_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: variations derived from the unmatched CV -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_BINDNominal_sbruce.root" pot="1" />
+		<variation name="BIND" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_BIND_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Smear_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="BiasdEdx_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_BiaseddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_GainHi_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_GainLow_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Trigger_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="z0_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_Z=0_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="ECathode_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_EastCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="WCathode_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun2_WestCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: SCE_icarus4, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_SCENominal_sbruce.root" pot="1" />
+		<variation name="SCE_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_SCE_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: WM-Xtheta_xw_icarus4, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_WMXThetaXWNominal_sbruce.root" pot="1" />
+		<variation name="WM-Xtheta_xw_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: WM-YZ_icarus4, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_WMYZNominal_sbruce.root" pot="1" />
+		<variation name="WM-YZ_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_WMYZ_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: variations derived from the unmatched CV -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_BINDNominal_sbruce.root" pot="1" />
+		<variation name="BIND" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_BIND_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Smear_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="BiasdEdx_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_BiaseddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_GainHi_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_GainLow_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Trigger_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="z0_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_Z=0_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="ECathode_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_EastCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="WCathode_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/GUMP/sbruce_trees/ICARUSRun4_WestCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numu1p_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numu1p_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ===== numuMP channel (MAPLEMP trees) ===== -->
+
+	<!-- SBND: WM-Xtheta_xw_sbnd, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_WMXThetaXWNominal_sbruce.root" pot="1" />
+		<variation name="WM-Xtheta_xw_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_SBND_numuMP_cvcc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvothernc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- SBND: WM-YZ_sbnd, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_WMYZNominal_sbruce.root" pot="1" />
+		<variation name="WM-YZ_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_WMYZ_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_SBND_numuMP_cvcc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvothernc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- SBND: Dent_sbnd, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_DENTNominal_sbruce.root" pot="1" />
+		<variation name="Dent_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_DENT_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_SBND_numuMP_cvcc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvothernc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- SBND: variations derived from the unmatched CV (BIND is one knob shared by all detectors) -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_BINDNominal_sbruce.root" pot="1" />
+		<variation name="BIND" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_BIND_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_GainHi_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_GainLow_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Smear_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Alpha_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_EMBAlphap_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Alpha_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_EMBAlpham_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Beta_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_EMBBetap_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Beta_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_EMBBetam_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="R_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_EMBRp_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="R_sbnd" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/SBND_EMBRm_sbruce.root" pot="1" knobval="-1"/>
+
+		<subchannel>nu_SBND_numuMP_cvcc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvothernc</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgcosmic</subchannel>
+		<subchannel>nu_SBND_numuMP_cvbkgnotcosmic</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: SCE_icarus2, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_SCENominal_sbruce.root" pot="1" />
+		<variation name="SCE_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_SCE_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: WM-Xtheta_xw_icarus2, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_WMXThetaXWNominal_sbruce.root" pot="1" />
+		<variation name="WM-Xtheta_xw_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: WM-YZ_icarus2, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_WMYZNominal_sbruce.root" pot="1" />
+		<variation name="WM-YZ_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_WMYZ_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun2: variations derived from the unmatched CV -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_BINDNominal_sbruce.root" pot="1" />
+		<variation name="BIND" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_BIND_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Smear_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="BiasdEdx_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_BiaseddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_GainHi_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_GainLow_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Trigger_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="z0_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_Z=0_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="ECathode_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_EastCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="WCathode_icarus2" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun2_WestCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: SCE_icarus4, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_SCENominal_sbruce.root" pot="1" />
+		<variation name="SCE_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_SCE_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: WM-Xtheta_xw_icarus4, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_WMXThetaXWNominal_sbruce.root" pot="1" />
+		<variation name="WM-Xtheta_xw_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: WM-YZ_icarus4, matched to its own nominal -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_WMYZNominal_sbruce.root" pot="1" />
+		<variation name="WM-YZ_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_WMYZ_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+	<!-- ICARUSRun4: variations derived from the unmatched CV -->
+	<DetVarSection include_only_weights="1" treename="SelectedEvents">
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_BINDNominal_sbruce.root" pot="1" />
+		<variation name="BIND" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_BIND_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Smear_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="BiasdEdx_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_BiaseddEdx_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_GainHi_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Gain_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_GainLow_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="Trigger_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="Trigger_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+		<variation name="z0_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_Z=0_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="ECathode_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_EastCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+		<variation name="WCathode_icarus4" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28/MAPLEMP/sbruce_trees/ICARUSRun4_WestCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS_numuMP_cvcc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvnumunc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvothernc</subchannel>
+		<subchannel>nu_ICARUS_numuMP_cvbkg</subchannel>
+	</DetVarSection>
+
+</DetVarFiles>
+
+<MCFile treename="events/sbnd_large/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/sbnd_run1_cvrw.root" scale = "1.0" pot="5.593437e+20">
+    <friend treename="events/sbnd_large/selected_multisigmaTree" />
+    <friend treename="events/sbnd_large/selected_multisimTree" />
+    <friend treename="events/sbnd_large/selected_fakedataTree" />
+    <friend treename="events/sbnd_large/selected_multisigmaTree_sbn" />
+    <friend treename="events/sbnd_large/selected_multisimTree_sbn" />
+    <friend treename="events/sbnd_large/selected_ovl" />
+
+    <!-- SBND, single-proton, Neutral Current -->
+    <branch
+        associated_subchannel = "nu_SBND_ccqelike_nc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+    
+    <!-- SBND, single-proton, Electron Neutrino Charged Current -->
+    <branch
+        associated_subchannel = "nu_SBND_ccqelike_nuecc"
+        model_rule            = "0"
+        additional_weight     = "(true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Other Charged Current -->
+    <branch
+        associated_subchannel = "nu_SBND_ccqelike_othercc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Target -->
+    <branch
+        associated_subchannel = "nu_SBND_ccqelike_target"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Neutral Current -->
+    <branch
+        associated_subchannel = "nu_SBND_nproton_nc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Electron Neutrino Charged Current -->
+    <branch
+        associated_subchannel = "nu_SBND_nproton_nuecc"
+        model_rule            = "0"
+        additional_weight     = "(true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Other Charged Current -->
+    <branch
+        associated_subchannel = "nu_SBND_nproton_othercc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Target -->
+    <branch
+        associated_subchannel = "nu_SBND_nproton_target"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+</MCFile>
+
+<MCFile treename="events/sbnd_dirt/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/sbnd_run1_dirt.root" scale = "1.0" pot="3.021459e+20">
+    <friend treename="events/sbnd_dirt/selected_multisigmaTree" />
+    <friend treename="events/sbnd_dirt/selected_multisimTree" />
+    <friend treename="events/sbnd_dirt/selected_fakedataTree" />
+    <friend treename="events/sbnd_dirt/selected_multisigmaTree_sbn" />
+    <friend treename="events/sbnd_dirt/selected_multisimTree_sbn" />
+    <friend treename="events/sbnd_dirt/selected_ovl" />
+
+    <!-- SBND, single-proton, Neutral Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_ccqelike_nc"
+        model_rule            = "1"
+        additional_weight     = "true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Electron Neutrino Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_ccqelike_nuecc"
+        model_rule            = "0"
+        additional_weight     = "true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Other Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_ccqelike_othercc"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, single-proton, Target -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_ccqelike_target"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, multi-proton, Neutral Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_nproton_nc"
+        model_rule            = "1"
+        additional_weight     = "true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, multi-proton, Electron Neutrino Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_nproton_nuecc"
+        model_rule            = "0"
+        additional_weight     = "true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, multi-proton, Other Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_nproton_othercc"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, multi-proton, Target -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_SBND_nproton_target"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+</MCFile>
+
+<MCFile treename="events/sbnd_offbeam/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/sbnd_run1_cvmc.root" scale = "1.0" pot="3.983079e+20">
+    <friend treename="events/sbnd_offbeam/selected_ovl" />
+
+    <!-- SBND, single-proton, in-time cosmics -->
+    <branch
+        associated_subchannel = "nu_SBND_ccqelike_intime"
+        model_rule            = "0"
+        additional_weight     = "(true_neutrino_id != true_neutrino_id) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4)"
+        incl_systematics      = "false"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, multi-proton, in-time cosmics -->
+    <branch
+        associated_subchannel = "nu_SBND_nproton_intime"
+        model_rule            = "0"
+        additional_weight     = "(true_neutrino_id != true_neutrino_id) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4)"
+        incl_systematics      = "false"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+</MCFile>
+
+<MCFile treename="events/sbnd_large/selected_nonmatched" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/sbnd_run1_cvmc.root" scale = "1.0" pot="5.593437e+20">
+    <friend treename="events/sbnd_large/selected_nonmatched_ovl" />
+
+    <!-- SBND, single-proton, cosmics -->
+    <branch
+        associated_subchannel = "nu_SBND_ccqelike_cos"
+        model_rule            = "0"
+        additional_weight     = "(reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- SBND, multi-proton, cosmics -->
+    <branch
+        associated_subchannel = "nu_SBND_nproton_cos"
+        model_rule            = "0"
+        additional_weight     = "(reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_cathode_crosser == 0) && (abs(reco_leading_muon_end_x) >= 4) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+</MCFile>
+
+<MCFile treename="events/icarus_run2/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run2_cvrw.root" scale = "0.364" pot="1.040833e+21">
+    <friend treename="events/icarus_run2/selected_multisigmaTree" />
+    <friend treename="events/icarus_run2/selected_multisimTree" />
+    <friend treename="events/icarus_run2/selected_fakedataTree" />
+    <friend treename="events/icarus_run2/selected_multisigmaTree_sbn" />
+    <friend treename="events/icarus_run2/selected_multisimTree_sbn" />
+    <friend treename="events/icarus_run2/selected_ovl" />
+
+    <!-- ICARUS Run 2, single-proton, Neutral Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_nc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, single-proton, Electron Neutrino Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_nuecc"
+        model_rule            = "0"
+        additional_weight     = "(true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, single-proton, Other Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_othercc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, single-proton, Target -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_target"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Neutral Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_nc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Electron Neutrino Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_nuecc"
+        model_rule            = "0"
+        additional_weight     = "(true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Other Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_othercc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Target -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_target"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_run4/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run4_cvrw.root" scale = "0.634" pot="1.772140e+21">
+    <friend treename="events/icarus_run4/selected_multisigmaTree" />
+    <friend treename="events/icarus_run4/selected_multisimTree" />
+    <friend treename="events/icarus_run4/selected_fakedataTree" />
+    <friend treename="events/icarus_run4/selected_multisigmaTree_sbn" />
+    <friend treename="events/icarus_run4/selected_multisimTree_sbn" />
+    <friend treename="events/icarus_run4/selected_ovl" />
+
+    <!-- ICARUS Run 4, single-proton, Neutral Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_nc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, single-proton, Electron Neutrino Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_nuecc"
+        model_rule            = "0"
+        additional_weight     = "(true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, single-proton, Other Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_othercc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, single-proton, Target -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_target"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Neutral Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_nc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Electron Neutrino Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_nuecc"
+        model_rule            = "0"
+        additional_weight     = "(true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Other Charged Current -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_othercc"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Target -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_target"
+        model_rule            = "1"
+        additional_weight     = "(true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))) * cvwgt"
+        incl_systematics      = "true"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_dirt_run2/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run2_dirt.root" scale = "0.364" pot="1.276535e+21">
+    <friend treename="events/icarus_dirt_run2/selected_multisigmaTree" />
+    <friend treename="events/icarus_dirt_run2/selected_multisimTree" />
+    <friend treename="events/icarus_dirt_run2/selected_fakedataTree" />
+    <friend treename="events/icarus_dirt_run2/selected_multisigmaTree_sbn" />
+    <friend treename="events/icarus_dirt_run2/selected_multisimTree_sbn" />
+    <friend treename="events/icarus_dirt_run2/selected_ovl" />
+
+    <!-- ICARUS Run 2, single-proton, Neutral Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_nc"
+        model_rule            = "1"
+        additional_weight     = "true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, single-proton, Electron Neutrino Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_nuecc"
+        model_rule            = "0"
+        additional_weight     = "true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, single-proton, Other Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_othercc"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, single-proton, Target -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_target"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Neutral Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_nc"
+        model_rule            = "1"
+        additional_weight     = "true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Electron Neutrino Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_nuecc"
+        model_rule            = "0"
+        additional_weight     = "true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Other Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_othercc"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, Target -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_target"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_dirt_run4/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run4_dirt.root" scale = "0.634" pot="1.774677e+21">
+    <friend treename="events/icarus_dirt_run4/selected_multisigmaTree" />
+    <friend treename="events/icarus_dirt_run4/selected_multisimTree" />
+    <friend treename="events/icarus_dirt_run4/selected_fakedataTree" />
+    <friend treename="events/icarus_dirt_run4/selected_multisigmaTree_sbn" />
+    <friend treename="events/icarus_dirt_run4/selected_multisimTree_sbn" />
+    <friend treename="events/icarus_dirt_run4/selected_ovl" />
+
+    <!-- ICARUS Run 4, single-proton, Neutral Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_nc"
+        model_rule            = "1"
+        additional_weight     = "true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, single-proton, Electron Neutrino Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_nuecc"
+        model_rule            = "0"
+        additional_weight     = "true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, single-proton, Other Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_othercc"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, single-proton, Target -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_ccqelike_target"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Neutral Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_nc"
+        model_rule            = "1"
+        additional_weight     = "true_cc == 0 && true_neutrino_id >= 0 && true_category == 8 && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Electron Neutrino Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_nuecc"
+        model_rule            = "0"
+        additional_weight     = "true_cc && (true_pdg == 12 || true_pdg == -12) && true_neutrino_id >= 0 && (true_category == 6 || true_category == 7) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Other Charged Current -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_othercc"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 1 || true_category == 3 || (true_category >= 4 && true_category < 8)) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, Target -->
+    <branch incl_systematics="false"
+        associated_subchannel = "nu_ICARUS_nproton_target"
+        model_rule            = "1"
+        additional_weight     = "true_cc && (true_pdg == 14 || true_pdg == -14) && true_neutrino_id >= 0 && (true_category == 0 || true_category == 2) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>true_baseline / (1000 * true_neutrino_energy)</variable>
+        <variable>true_neutrino_energy</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_offbeam_run2/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run2_cvmc.root" scale = "0.364" pot="1.979496e+20">
+    <friend treename="events/icarus_offbeam_run2/selected_ovl" />
+
+    <!-- ICARUS Run 2, single-proton, in-time cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_intime"
+        model_rule            = "0"
+        additional_weight     = "(true_neutrino_id != true_neutrino_id) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1)"
+        incl_systematics      = "false"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, in-time cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_intime"
+        model_rule            = "0"
+        additional_weight     = "(true_neutrino_id != true_neutrino_id) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1)"
+        incl_systematics      = "false"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_offbeam_run4/selected" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run4_cvmc.root" scale = "0.634" pot="3.422616e+19">
+    <friend treename="events/icarus_offbeam_run4/selected_ovl" />
+
+    <!-- ICARUS Run 4, single-proton, in-time cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_intime"
+        model_rule            = "0"
+        additional_weight     = "(true_neutrino_id != true_neutrino_id) && (reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1)"
+        incl_systematics      = "false"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, in-time cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_intime"
+        model_rule            = "0"
+        additional_weight     = "(true_neutrino_id != true_neutrino_id) && (reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1)"
+        incl_systematics      = "false"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_run2/selected_nonmatched" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run2_cvmc.root" scale = "0.364" pot="1.040833e+21">
+    <friend treename="events/icarus_run2/selected_nonmatched_ovl" />
+
+    <!-- ICARUS Run 2, single-proton, cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_cos"
+        model_rule            = "0"
+        additional_weight     = "(reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+        incl_systematics      = "false"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 2, multi-proton, cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_cos"
+        model_rule            = "0"
+        additional_weight     = "(reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && (reco_user_containment_cut_filterEE == 1) && (0.615 * event_largest_flash_pe > 6000)"
+        incl_systematics      = "false"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+</MCFile>
+
+<MCFile treename="events/icarus_run4/selected_nonmatched" filename="/flare/neutrinoGPU/SBN_PROfit/merged_v10/spine/icarus_run4_cvmc.root" scale = "0.634" pot="1.772140e+21">
+    <friend treename="events/icarus_run4/selected_nonmatched_ovl" />
+
+    <!-- ICARUS Run 4, single-proton, cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_ccqelike_cos"
+        model_rule            = "0"
+        additional_weight     = "(reco_proton_multiplicity == 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+        incl_systematics      = "false"
+    >
+        <variable2D>reco_visible_energy;reco_pn/1000</variable2D>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+    <!-- ICARUS Run 4, multi-proton, cosmics -->
+    <branch
+        associated_subchannel = "nu_ICARUS_nproton_cos"
+        model_rule            = "0"
+        additional_weight     = "(reco_proton_multiplicity > 1) && (reco_fiducialize_cathode == 1) && (reco_veto_sbnd_highy_highz == 1) && ((true_detector == 1 && (0.647 * event_largest_flash_pe > 2000)) || (true_detector == 2 && Run <= 10097 && (0.615 * event_largest_flash_pe > 6000)) || (true_detector == 2 && Run >= 12965 && (0.361 * event_largest_flash_pe > 3000)))"
+        incl_systematics      = "false"
+    >
+        <variable>reco_visible_energy</variable>
+        <variable>0</variable>
+        <variable>0</variable>
+        <variable>reco_visible_energy</variable>
+    </branch>
+
+</MCFile>
+
+<!-- prior correlations: original (with config overrides), cross-analysis (0.99 unless given), implied (keep the matrix PD) -->
+<correlation>multisigma_ICARUSRun2_POTToroid multisigma_SBNDRun1p1_POTToroid 0.694</correlation>
+<correlation>multisigma_ICARUSRun2_POTToroid multisigma_SBNDRun1p2_POTToroid 0.727</correlation>
+<correlation>multisigma_ICARUSRun2_POTToroid multisigma_ICARUSRun4_POTToroid 0.739</correlation>
+<correlation>multisigma_SBNDRun1p1_POTToroid multisigma_SBNDRun1p2_POTToroid 0.923</correlation>
+<correlation>multisigma_SBNDRun1p1_POTToroid multisigma_ICARUSRun4_POTToroid 0.938</correlation>
+<correlation>multisigma_SBNDRun1p2_POTToroid multisigma_ICARUSRun4_POTToroid 0.984</correlation>
+<correlation>multisigma_ICARUSRun2_POTFOM multisigma_SBNDRun1p1_POTFOM 0.99</correlation>
+<correlation>multisigma_ICARUSRun2_POTFOM multisigma_SBNDRun1p2_POTFOM 0.99</correlation>
+<correlation>multisigma_ICARUSRun2_POTFOM multisigma_ICARUSRun4_POTFOM 0.99</correlation>
+<correlation>multisigma_SBNDRun1p1_POTFOM multisigma_SBNDRun1p2_POTFOM 0.99</correlation>
+<correlation>multisigma_SBNDRun1p1_POTFOM multisigma_ICARUSRun4_POTFOM 0.99</correlation>
+<correlation>multisigma_SBNDRun1p2_POTFOM multisigma_ICARUSRun4_POTFOM 0.99</correlation>
+<correlation>ToroidCalibration_sbnd_Run1 ToroidCalibration_icarus_Run4 0.985</correlation>
+<correlation>ProtonMiss_sbnd_Run1 ProtonMiss_icarus_Run4 0.33</correlation>
+<correlation>ToroidCalibration_icarus_Run2 ToroidCalibration_sbnd_Run1 0.7281</correlation>
+<correlation>ToroidCalibration_icarus_Run2 ToroidCalibration_icarus_Run4 0.739</correlation>
+<correlation>multisigma_SBNDRun1p1_POTToroid ToroidCalibration_sbnd_Run1 0.9587</correlation>
+<correlation>multisigma_SBNDRun1p1_POTToroid ToroidCalibration_icarus_Run2 0.6871</correlation>
+<correlation>multisigma_SBNDRun1p1_POTToroid ToroidCalibration_icarus_Run4 0.9286</correlation>
+<correlation>multisigma_SBNDRun1p2_POTToroid ToroidCalibration_sbnd_Run1 0.9799</correlation>
+<correlation>multisigma_SBNDRun1p2_POTToroid ToroidCalibration_icarus_Run2 0.7197</correlation>
+<correlation>multisigma_SBNDRun1p2_POTToroid ToroidCalibration_icarus_Run4 0.9742</correlation>
+<correlation>multisigma_ICARUSRun2_POTToroid ToroidCalibration_sbnd_Run1 0.7208</correlation>
+<correlation>multisigma_ICARUSRun2_POTToroid ToroidCalibration_icarus_Run2 0.99</correlation>
+<correlation>multisigma_ICARUSRun2_POTToroid ToroidCalibration_icarus_Run4 0.7316</correlation>
+<correlation>multisigma_ICARUSRun4_POTToroid ToroidCalibration_sbnd_Run1 0.9751</correlation>
+<correlation>multisigma_ICARUSRun4_POTToroid ToroidCalibration_icarus_Run2 0.7316</correlation>
+<correlation>multisigma_ICARUSRun4_POTToroid ToroidCalibration_icarus_Run4 0.99</correlation>
+<correlation>BIND BindingEnergy_SBN 0.99</correlation>
+<correlation>Trigger_sbnd TriggerEmulation_sbnd_Run1 0.99</correlation>
+<correlation>WM-Xtheta_xw_sbnd WireModxThetaXW_sbnd_Run1 0.99</correlation>
+<correlation>WM-YZ_sbnd MattModYZ_sbnd_Run1 0.99</correlation>
+<correlation>Dent_sbnd DENT_sbnd_Run1 0.99</correlation>
+<correlation>Gain_sbnd ChargeScale15_sbnd_Run1 0.99</correlation>
+<correlation>SCE_icarus2 SCE_icarus_Run2 0.99</correlation>
+<correlation>Trigger_icarus2 TriggerEmulation_icarus_Run2 0.99</correlation>
+<correlation>WM-Xtheta_xw_icarus2 WireModxThetaXW_icarus_Run2 0.99</correlation>
+<correlation>WM-YZ_icarus2 WireModYZ_icarus_Run2 0.99</correlation>
+<correlation>Gain_icarus2 ChargeScale_icarus_Run2 0.99</correlation>
+<correlation>SCE_icarus4 SCE_icarus_Run4 0.99</correlation>
+<correlation>Trigger_icarus4 TriggerEmulation_icarus_Run4 0.99</correlation>
+<correlation>WM-Xtheta_xw_icarus4 WireModxThetaXW_icarus_Run4 0.99</correlation>
+<correlation>WM-YZ_icarus4 WireModYZ_icarus_Run4 0.99</correlation>
+<correlation>Gain_icarus4 ChargeScale_icarus_Run4 0.99</correlation>

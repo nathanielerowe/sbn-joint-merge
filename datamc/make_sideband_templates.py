@@ -14,6 +14,8 @@ In each copy:
     The second factor keeps only entries the merge actually tested (ones its selection of that side
     kept), so a template with looser cuts cannot count untested entries as non-overlapping
     (--no-tested-check drops it);
+  - every channel gets plotname="Gumple <name>" or "SPINE <name>", so the plots say which analysis it
+    belongs to (the channel name itself stays: subchannel names are built from it);
   - DetVarSections get include_only_weights="1": the DetVar samples are not matched, so their
     detector response is taken from the full Gumple selection and applied to the sideband;
   - other file paths (DetVarFiles, HistVarFiles, hist1d entries) get --path-map only: those files
@@ -43,6 +45,7 @@ VETO = {"gumple": "(ovl_spine == 0)", "spine": "(ovl_gump == 0)"}
 # only entries the merge actually tested (a no-op when the template's selection IS the merge's).
 TESTED = {"gumple": "(ovl_gump != 0)", "spine": "(ovl_spine != 0)"}
 WHAT = {"gumple": "Gumple-only", "spine": "SPINE-only"}
+ANALYSIS = {"gumple": "Gumple", "spine": "SPINE"}       # prefixed to the channels' plot names
 
 
 def hide_comments(t):
@@ -59,6 +62,21 @@ def hide_comments(t):
 def restore_comments(t, saved):
     """Undo hide_comments."""
     return re.sub(r"\x00(\d+)\x00", lambda m: saved[int(m.group(1))], t)
+
+
+def label_channels(text, analysis):
+    """Every <channel> gets plotname="<analysis> <its plot name or name>", so the plots say which
+    analysis a channel belongs to. The channel name itself is untouched (subchannel names and the
+    systematics' patterns are built from it). Idempotent."""
+    def one(m):
+        tag = m.group(0)
+        old = attr(tag, "plotname")
+        if old is not None:
+            if old.startswith(analysis + " "):
+                return tag
+            return tag.replace(f'"{old}"', f'"{analysis} {old}"', 1)
+        return re.sub(r"(\bname\s*=\s*\"([^\"]*)\")", lambda n: f'{n.group(1)} plotname="{analysis} {n.group(2)}"', tag, count=1)
+    return re.sub(r"<channel\b[^>]*>", one, text)
 
 
 def selection_of(path, side):
@@ -127,6 +145,7 @@ def main():
         part, saved = hide_comments(open(tpl).read())
         part = re.sub(r"<MCFile\b.*?</MCFile>", lambda m: rewrite_mcfile(m.group(0), tpl), part, flags=re.S)
         part = re.sub(r"<DetVarSection\b(?![^>]*include_only_weights)", '<DetVarSection include_only_weights="1"', part)
+        part = label_channels(part, ANALYSIS[side])
 
         # every other file path (DetVarFiles / HistVarFiles sections, hist1d allowlist entries, ...):
         # originals, not merged, so only the path map. MCFile blocks already point at merged copies.

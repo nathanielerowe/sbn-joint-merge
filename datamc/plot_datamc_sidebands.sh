@@ -13,7 +13,9 @@ SELECTIONS="GUMP MAPLEMP"
 DETS="sbnd icarus2 icarus4"
 VARS=""                                       # default per side, below
 GUMPLE_VARS="slc_vtx_x slc_vtx_y slc_vtx_z mu_chi2_of_mu_cand prot_chi2_of_prot_cand prot_chi2_of_mu_cand mu_chi2_of_prot_cand"
-SPINE_VARS="reco_vertex_x reco_vertex_y reco_vertex_z reco_visible_energy reco_leading_muon_muon_softmax reco_leading_proton_proton_softmax"
+SPINE_VARS="reco_vertex_x reco_vertex_y reco_vertex_z reco_leading_muon_end_x reco_leading_muon_end_z
+            reco_leading_muon_muon_softmax reco_leading_proton_proton_softmax
+            reco_leading_muon_primary_softmax reco_leading_proton_primary_softmax reco_proton_multiplicity"
 MODE=abs
 TAG=""
 JOBS=8
@@ -37,9 +39,7 @@ Usage: $(basename "$0") [options]
   --vars "V ..."      variables (branches of the trees). Defaults and known binnings:
                       gumple: "$GUMPLE_VARS"
                         also mu_end_x/y/z, p_end_x/y/z, mu_len (SBND), del_Tp, del_p, p_ke, n_pfp, nu_E_calo
-                      spine:  "$SPINE_VARS"
-                        also reco_leading_muon_end_x/z, reco_leading_muon_primary_softmax,
-                        reco_leading_proton_primary_softmax
+                      spine:  "$(echo $SPINE_VARS)"
   --mode M            abs, shapeonly or both ($MODE)
   --tag T             added to every plot name (GumpleOnly / SPINEOnly)
   -j, --jobs N        PROfit jobs at once ($JOBS)
@@ -136,11 +136,11 @@ declare -A NU_E_EDGES=(
 ### SPINE variables (vertex / track-end ranges as for Gumple; scores and energy as in SPINE's XMLs)
 declare -A SPINE_COMMON=(
     [reco_vertex_y]='<bins unit ="Vertex y [cm]" min="-200" max="200" nbins="20"/>'
-    [reco_visible_energy]='<bins unit ="Reconstructed visible energy [GeV]" edges="0.3 0.4 0.46 0.52 0.58 0.64 0.7 0.76 0.82 0.88 0.94 1.0 1.06 1.13 1.2 1.3 1.5"/>'
     [reco_leading_muon_muon_softmax]='<bins unit ="Reco Muon Score" min="0.3" max="1.0" nbins="14"/>'
     [reco_leading_proton_proton_softmax]='<bins unit ="Reco Proton Score" min="0.4" max="1.0" nbins="20"/>'
     [reco_leading_muon_primary_softmax]='<bins unit ="Reco Muon Primary Score" min="0.8" max="1.0" nbins="20"/>'
     [reco_leading_proton_primary_softmax]='<bins unit ="Reco Proton Primary Score" min="0.1" max="1.0" nbins="20"/>'
+    [reco_proton_multiplicity]='<bins unit ="Reco proton multiplicity" min="0.5" max="5.5" nbins="5"/>'
 )
 declare -A SPINE_SBND=(
     [reco_vertex_x]='<bins unit ="Vertex x [cm]" min="-200" max="200" nbins="20"/>'
