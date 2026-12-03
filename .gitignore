@@ -8,6 +8,7 @@ merge_manifest*.json
 merge*.log
 *_datamc_merge.xml
 merge_config_datamc.json
+sideband_plots/
 # PROfit caches, filled templates and plot outputs
 *.bin
 tmp_*.xml

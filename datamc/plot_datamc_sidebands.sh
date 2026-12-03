@@ -20,6 +20,7 @@ MODE=abs
 TAG=""
 JOBS=8
 KEEP=0
+BLIND="icarus2 icarus4"                       # normalisation blinded: shape-only plots only
 SETUP=""
 THREADS=1
 PROFIT_ARGS=""
@@ -40,7 +41,12 @@ Usage: $(basename "$0") [options]
                       gumple: "$GUMPLE_VARS"
                         also mu_end_x/y/z, p_end_x/y/z, mu_len (SBND), del_Tp, del_p, p_ke, n_pfp, nu_E_calo
                       spine:  "$(echo $SPINE_VARS)"
-  --mode M            abs, shapeonly or both ($MODE)
+  --mode M            abs, shapeonly or both ($MODE); blinded detectors get shape-only plots only
+  --blind-norm "D ..."   also blind the normalisation of these detectors (blinded: "$BLIND")
+  --unblind-norm "D ..." show the absolute normalisation of these detectors (only once it may be unblinded)
+                      A blinded detector gets only --shapeonly plots (prediction scaled to the data's
+                      integral, shape-only systematics and chi2); its data cache (_data.bin) is always
+                      removed, and so is the log of a successful plot (PROfit logs data counts)
   --tag T             added to every plot name (GumpleOnly / SPINEOnly)
   -j, --jobs N        PROfit jobs at once ($JOBS)
   --threads N         threads per PROfit job, PROfit -n ($THREADS); jobs x threads should not exceed the cores
@@ -68,6 +74,8 @@ while [ $# -gt 0 ]; do
         --threads)    need "$@"; THREADS=$2; shift 2 ;;
         --profit-args) need "$@"; PROFIT_ARGS=$2; shift 2 ;;
         --keep)       KEEP=1; shift ;;
+        --blind-norm) need "$@"; BLIND="$BLIND $2"; shift 2 ;;
+        --unblind-norm) need "$@"; for d in $2; do BLIND=$(echo " $BLIND " | sed "s/ $d / /g"); done; shift 2 ;;
         -h|--help)    usage; exit 0 ;;
         *)            echo "ERROR: unknown option $1 (see -h)" >&2; exit 2 ;;
     esac
@@ -189,12 +197,23 @@ if [ "$cores" -gt 0 ] && [ $((JOBS * THREADS)) -gt "$cores" ]; then
     echo "WARNING: $JOBS jobs x $THREADS threads > $cores cores: oversubscribed, likely slower" >&2
 fi
 n=0; skipped=()
+blinded() { case " $BLIND " in *" $1 "*) return 0 ;; esac; return 1; }
+modes_of() {       # modes_of DET: the modes plotted for this detector
+    local all; all=$([ "$MODE" = both ] && echo "abs shapeonly" || echo "$MODE")
+    if blinded "$1"; then echo "$all" | tr ' ' '\n' | grep -x shapeonly || true; else echo "$all"; fi
+}
+BLIND=$(echo $BLIND)
+[ -n "$BLIND" ] && echo "normalisation blinded for: $BLIND (shape-only plots only)"
+for d in $BLIND; do                           # absolute plots of blinded detectors from earlier runs?
+    old=$(ls -1 "$OUT" 2>/dev/null | grep -E "^${d}_.*(datamc_abs|_abs\.log)" || true)
+    [ -z "$old" ] || echo "WARNING: $OUT holds $(echo "$old" | wc -l) absolute-normalisation file(s) of blinded $d from an earlier run: remove them (rm $OUT/${d}_*datamc_abs* $OUT/${d}_*_abs.log)" >&2
+done
 total=0
 for sel in $SELECTIONS; do for det in $DETS; do
     read -r mcf dataf <<< "$(files_of "$det" "$sel")"
     [ -n "$mcf" ] && [ -f "$TEMPLATES/$mcf" ] && [ -f "$TEMPLATES/$dataf" ] || continue
     for v in $VARS; do [ -n "$(bins_of "$det" "$sel" "$v")" ] || continue
-        for m in $([ "$MODE" = both ] && echo "abs shapeonly" || echo "$MODE"); do total=$((total + 1)); done; done
+        for m in $(modes_of "$det"); do total=$((total + 1)); done; done
 done; done
 echo "$total plot(s): $JOBS at a time, $THREADS thread(s) each; output in $OUT"
 progress=$OUT/.progress.$$; : > "$progress"
@@ -210,7 +229,9 @@ for sel in $SELECTIONS; do
             ### one job per variable: PROfit processes the MC once (cached in ${T}_prop.bin / _syst.bin /
             ### _data.bin under the shared tag), and every further mode only loads the cache and plots
             T="${det}_${sel}_${v}_${TAG}"
-            modes=$([ "$MODE" = both ] && echo "abs shapeonly" || echo "$MODE")
+            modes=$(modes_of "$det")
+            if [ -z "$modes" ]; then skipped+=("$sel/$det/$v (normalisation blinded: use --mode shapeonly or both)"); continue; fi
+            blind=0; blinded "$det" && blind=1
             throttle
             (
                 rm -f "${T}"_*.bin                              # never reuse a cache from an earlier run
@@ -224,9 +245,13 @@ for sel in $SELECTIONS; do
                     if command -v flock > /dev/null; then         # atomic: no two plots get the same number
                         k=$( { flock 9; echo x >> "$progress"; wc -l < "$progress"; } 9> "$progress.lock" )
                     else echo x >> "$progress"; k=$(wc -l < "$progress"); fi
-                    echo "  [$k/$total] $st ${T}_$m  ($((SECONDS - start)) s)$([ "$st" = FAILED ] && echo "  see $OUT/${T}_$m.log")"
+                    note=""
+                    if [ "$st" = FAILED ]; then note="  see $OUT/${T}_$m.log"; [ $blind = 1 ] && note="$note (blinded: may contain data counts, delete after use)"
+                    elif [ $blind = 1 ]; then rm -f "${T}_$m.log"; fi       # PROfit logs data counts
+                    echo "  [$k/$total] $st ${T}_$m  ($((SECONDS - start)) s)$note"
                 done
                 [ "$KEEP" = 1 ] || rm -f "tmp_$T.xml" "tmp_${T}_data.xml" "${T}"_*.bin
+                if [ $blind = 1 ]; then rm -f "${T}_data.bin"; fi       # the data histogram: never kept
             ) &
             for m in $modes; do n=$((n + 1)); done
         done

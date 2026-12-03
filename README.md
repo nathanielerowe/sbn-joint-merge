@@ -96,6 +96,10 @@ bash $REPO/datamc/combine_pdfs.sh sideband_plots
   variable and would be wrong for other plotted variables.
 - **POT:** each generated SPINE template's detector POT is SPINE's own data exposure, read from its data
   file (`--spine-pot` overrides). The data enters unscaled and the MC is scaled to it.
+- **Blinding:** the ICARUS normalisation is blinded by default: `plot_datamc_sidebands.sh` makes only
+  `--shapeonly` plots for `icarus2` / `icarus4` (prediction scaled to the data's integral, shape-only
+  systematics and chi2), never keeps their data caches, and removes their logs on success, since
+  PROfit logs data counts. `--unblind-norm "icarus2 icarus4"` lifts it, once that is allowed.
 - **Assumption:** SPINE's on-beam data and Gumple's cover the same runs; data events from runs only one
   sample contains would look non-overlapping.
 
