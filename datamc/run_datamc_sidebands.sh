@@ -3,7 +3,8 @@
 ###  1. make_datamc_merge_inputs.py : merge inputs from the rendered DataMC templates + SPINE's XML (+ its data)
 ###  2. make_overlap_friends.py     : the matching. Gumple only: --write gumple (SPINE's files read, not copied);
 ###                                   with --spine-templates: --write both
-###  3. make_sideband_templates.py  : Gumple-only templates, same names, for plot_datamc_sidebands.sh
+###  3. make_sideband_templates.py  : Gumple-only templates, same names, for plot_datamc_sidebands.sh;
+###                                   and (--no-veto) the full Gumple selection on the same files
 ###  4. (--spine-templates)          : SPINE-only templates, same names
 ### Run with -h for the options.
 set -euo pipefail
@@ -20,6 +21,7 @@ MERGE_DIR=""                                       # default: this directory, ..
 CONFIG=""                                          # default: <merge-dir>/merge_config.json
 MERGED=$BASE/merged_datamc
 OUT_GUMPLE=$BASE/datamc_gumple_only
+OUT_GUMPLE_ALL=$BASE/datamc_gumple_all
 SPINE_TEMPLATES_DIR=""
 SPINE_GEN=0
 SPINE_POTS=()
@@ -27,6 +29,7 @@ SPINE_SYST=weights
 SPINE_EXTRA_MAPS=()
 SPINE_EXTRA_TREES=()
 OUT_SPINE=$BASE/datamc_spine_only
+OUT_SPINE_ALL=$BASE/datamc_spine_all
 SELECTIONS="GUMP MAPLEMP"
 JOBS=24
 EXTRA_MAPS=()
@@ -51,6 +54,7 @@ Options (default):
   --config FILE          merge config (<merge-dir>/merge_config.json)
   --merged DIR           merged copies ($MERGED)
   --out-gumple DIR       Gumple-only templates ($OUT_GUMPLE)
+  --out-gumple-all DIR   full Gumple selection, for comparison ($OUT_GUMPLE_ALL)
   --spine-sideband       SPINE-only sideband from templates GENERATED from --spine-xml (the XML the merge
                          takes SPINE's selection from): per run, like the Gumple ones, in DIR/templates/ of
                          --out-spine; their SPINE-only versions in --out-spine/SPINE/<run>/
@@ -64,6 +68,7 @@ Options (default):
                          file for the one the merge matched); repeatable, the first matching one applies
   --spine-tree-map O=N   tree swap for external SPINE templates (e.g. their data tree); repeatable
   --out-spine DIR        SPINE-only templates go to DIR/SPINE/ ($OUT_SPINE)
+  --out-spine-all DIR    full SPINE selection, for comparison, in DIR/SPINE/ ($OUT_SPINE_ALL)
   --selections "S ..."   Gumple selections to process ("$SELECTIONS")
   -j, --jobs N           parallel ovl_tool jobs ($JOBS)
   --resume               reuse the copies in --merged (rerun, or add the SPINE side later)
@@ -86,11 +91,13 @@ while [ $# -gt 0 ]; do
         --config)          need "$@"; CONFIG=$2; shift 2 ;;
         --merged)          need "$@"; MERGED=$2; shift 2 ;;
         --out-gumple)      need "$@"; OUT_GUMPLE=$2; shift 2 ;;
+        --out-gumple-all)  need "$@"; OUT_GUMPLE_ALL=$2; shift 2 ;;
         --spine-templates) need "$@"; SPINE_TEMPLATES_DIR=$2; shift 2 ;;
         --spine-sideband)  SPINE_GEN=1; shift ;;
         --spine-pot)       need "$@"; SPINE_POTS+=(--pot "$2"); shift 2 ;;
         --spine-systematics) need "$@"; SPINE_SYST=$2; shift 2 ;;
         --out-spine)       need "$@"; OUT_SPINE=$2; shift 2 ;;
+        --out-spine-all)   need "$@"; OUT_SPINE_ALL=$2; shift 2 ;;
         --spine-path-map)  need "$@"; SPINE_EXTRA_MAPS+=(--path-map "$2"); shift 2 ;;
         --spine-tree-map)  need "$@"; SPINE_EXTRA_TREES+=(--tree-map "$2"); shift 2 ;;
         --selections)      need "$@"; SELECTIONS=$2; shift 2 ;;
@@ -158,12 +165,18 @@ python3 "$MERGE_DIR/make_overlap_friends.py" --gumple gumple_datamc_merge.xml --
     --config merge_config_datamc.json --gumple-out-base "$MERGED/gumple" --spine-out-base "$MERGED/spine" \
     --write "$WRITE" --manifest merge_manifest_datamc.json --log merge_datamc.log -j "$JOBS" ${MERGE_ARGS[@]+"${MERGE_ARGS[@]}"}
 
-python3 "$HERE/make_sideband_templates.py" --templates "${TEMPLATES[@]}" --manifest merge_manifest_datamc.json \
-    --out "$OUT_GUMPLE" "${MAPS[@]}"
-if [ -n "$SPINE_TEMPLATES_DIR" ]; then
-    python3 "$HERE/make_sideband_templates.py" --side spine --templates "${SPINE_TEMPLATES[@]}" \
-        --manifest merge_manifest_datamc.json --out "$OUT_SPINE" ${SPINE_EXTRA_MAPS[@]+"${SPINE_EXTRA_MAPS[@]}"} \
-        ${SPINE_EXTRA_TREES[@]+"${SPINE_EXTRA_TREES[@]}"}
-    echo "SPINE-only templates in $OUT_SPINE/SPINE/<directory>/"
-fi
-echo "done: Gumple-only templates in $OUT_GUMPLE/<SEL>/ (plot with plot_datamc_sidebands.sh)"
+### the sideband and, for comparison, the full selection of each side, on the same merged files
+for veto in "" --no-veto; do
+    out=$OUT_GUMPLE; [ -n "$veto" ] && out=$OUT_GUMPLE_ALL
+    python3 "$HERE/make_sideband_templates.py" --templates "${TEMPLATES[@]}" --manifest merge_manifest_datamc.json \
+        --out "$out" "${MAPS[@]}" $veto
+    if [ -n "$SPINE_TEMPLATES_DIR" ]; then
+        out=$OUT_SPINE; [ -n "$veto" ] && out=$OUT_SPINE_ALL
+        python3 "$HERE/make_sideband_templates.py" --side spine --templates "${SPINE_TEMPLATES[@]}" \
+            --manifest merge_manifest_datamc.json --out "$out" ${SPINE_EXTRA_MAPS[@]+"${SPINE_EXTRA_MAPS[@]}"} \
+            ${SPINE_EXTRA_TREES[@]+"${SPINE_EXTRA_TREES[@]}"} $veto
+    fi
+done
+echo "done: Gumple-only $OUT_GUMPLE/<SEL>/, full Gumple $OUT_GUMPLE_ALL/<SEL>/"
+[ -n "$SPINE_TEMPLATES_DIR" ] && echo "      SPINE-only $OUT_SPINE/SPINE/<run>/, full SPINE $OUT_SPINE_ALL/SPINE/<run>/"
+echo "plot with plot_datamc_sidebands.sh --side gumple|spine --sample sideband|all"

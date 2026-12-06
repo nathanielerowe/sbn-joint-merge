@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """make_sideband_templates.py -- sideband versions of DataMC templates: Gumple-only or SPINE-only.
 
+With --no-veto it writes the FULL selections instead, on the same merged files and with the same
+layout and labels (minus "-only"), for comparisons of the sideband with the whole selection.
+
 Normally run by run_datamc_sidebands.sh, after the DataMC merge. For each template (MC and data) it
 writes a copy with the SAME file name, so the plotting runs on it unchanged:
   --side gumple  Gumple's rendered templates -> --out/<SEL>/ (SEL = GUMP / MAPLEMP / MAPLENP)
@@ -14,8 +17,9 @@ In each copy:
     The second factor keeps only entries the merge actually tested (ones its selection of that side
     kept), so a template with looser cuts cannot count untested entries as non-overlapping
     (--no-tested-check drops it);
-  - the detector gets plotname="Gumple <name>" or "SPINE <name>", so every plot title says which
-    analysis it shows (PROfit's Data/MC plots ignore a channel's plotname; the names themselves stay);
+  - the detector gets plotname="Gumple <name> <SEL>" or "SPINE <name>", so every plot title says
+    which analysis (and Gumple selection) it shows, like SPINE's channel names do (PROfit's Data/MC
+    plots ignore a channel's plotname; the names themselves stay);
   - DetVarSections get include_only_weights="1": the DetVar samples are not matched, so their
     detector response is taken from the full Gumple selection and applied to the sideband;
   - other file paths (DetVarFiles, HistVarFiles, hist1d entries) get --path-map only: those files
@@ -64,19 +68,22 @@ def restore_comments(t, saved):
     return re.sub(r"\x00(\d+)\x00", lambda m: saved[int(m.group(1))], t)
 
 
-def label_detectors(text, analysis):
-    """Every <detector> gets plotname="<analysis> <its plot name or name>", so the plots say which
-    analysis they show. PROfit's Data/MC plots title each channel "<mode> <detector plot name>
-    <channel name>": a channel's own plotname is not used there. The names themselves are untouched
-    (subchannel names and the systematics' patterns are built from them). Idempotent."""
+def label_detectors(text, analysis, selection=""):
+    """Every <detector> gets plotname="<analysis> <its plot name or name>[ <selection>]", so the plots
+    say which analysis (and, for Gumple, whose selections are separate files with one "numu"
+    channel, which selection) they show: PROfit's Data/MC plots title each channel "<mode>
+    <detector plot name> <channel name>" and do not use a channel's own plotname. The names
+    themselves are untouched (subchannel names and the systematics' patterns are built from them).
+    Idempotent."""
     def one(m):
         tag = m.group(0)
         old = attr(tag, "plotname")
+        if old is not None and old.startswith(analysis + " "):
+            return tag
+        label = f"{analysis} {old if old is not None else attr(tag, 'name')}" + (f" {selection}" if selection else "")
         if old is not None:
-            if old.startswith(analysis + " "):
-                return tag
-            return tag.replace(f'"{old}"', f'"{analysis} {old}"', 1)
-        return re.sub(r"(\bname\s*=\s*\"([^\"]*)\")", lambda n: f'{n.group(1)} plotname="{analysis} {n.group(2)}"', tag, count=1)
+            return tag.replace(f'"{old}"', f'"{label}"', 1)
+        return re.sub(r"(\bname\s*=\s*\"[^\"]*\")", lambda n: f'{n.group(1)} plotname="{label}"', tag, count=1)
     return re.sub(r"<detector\b[^>]*>", one, text)
 
 
@@ -99,6 +106,9 @@ def main():
                          "first matching one applies, so give specific files before whole directories")
     ap.add_argument("--tree-map", action="append", default=[], metavar="OLD=NEW",
                     help="use tree NEW wherever a template's MCFile reads tree OLD (e.g. a data tree name); repeatable")
+    ap.add_argument("--no-veto", action="store_true",
+                    help="the full selection: no veto, DetVar sections as they are; detector labelled "
+                         "\"Gumple ...\" / \"SPINE ...\" instead of \"Gumple-only ...\" / \"SPINE-only ...\"")
     ap.add_argument("--no-tested-check", action="store_true",
                     help="veto only on the other side's flag, also keeping entries the merge's selection of this "
                          "side never tested (only correct if the templates use exactly the merge's selection)")
@@ -131,6 +141,8 @@ def main():
             return mc
         dest = gob + src[len(gib):]
         mc = mc.replace(f'"{attr(hdr, "filename")}"', f'"{dest}"', 1)
+        if a.no_veto:                                      # the full selection: only the merged file
+            return mc
         mc = re.sub(r"(<MCFile\b[^>]*>)", lambda m: m.group(1) + f'\n    <friend treename="{tree}_ovl" />', mc, count=1)
 
         def veto(b):                                       # whole <branch>...</branch>: cuts may contain '>'
@@ -145,8 +157,10 @@ def main():
         sel = selection_of(tpl, side)
         part, saved = hide_comments(open(tpl).read())
         part = re.sub(r"<MCFile\b.*?</MCFile>", lambda m: rewrite_mcfile(m.group(0), tpl), part, flags=re.S)
-        part = re.sub(r"<DetVarSection\b(?![^>]*include_only_weights)", '<DetVarSection include_only_weights="1"', part)
-        part = label_detectors(part, ANALYSIS[side])
+        if not a.no_veto:
+            part = re.sub(r"<DetVarSection\b(?![^>]*include_only_weights)", '<DetVarSection include_only_weights="1"', part)
+        label = ANALYSIS[side] if a.no_veto else WHAT[side]   # "Gumple" / "Gumple-only"
+        part = label_detectors(part, label, sel if side == "gumple" else "")
 
         # every other file path (DetVarFiles / HistVarFiles sections, hist1d allowlist entries, ...):
         # originals, not merged, so only the path map. MCFile blocks already point at merged copies.
@@ -162,10 +176,12 @@ def main():
         n_mc = len(re.findall(r"<MCFile\b", part))
         n_br = len(re.findall(r'weight_2="[^"]*' + re.escape(veto_expr[1:-1]), part))
         n_all = len(re.findall(r"<branch\b", part))
-        if n_br != n_all:
+        if not a.no_veto and n_br != n_all:
             problems.append(f"{tpl}: vetoed {n_br} of {n_all} branches")
         text = restore_comments(part, saved)
-        note = (f'<!-- {WHAT[side]} sideband (make_sideband_templates.py --side {side}): every branch '
+        note = (f'<!-- full {ANALYSIS[side]} selection (make_sideband_templates.py --side {side} --no-veto), '
+                f'files from the DataMC merge -->' if a.no_veto else
+                f'<!-- {WHAT[side]} sideband (make_sideband_templates.py --side {side}): every branch '
                 f'weight_2="{veto_expr}", files from the DataMC merge -->')
         if re.search(r"<\?xml[^>]*\?>", text):                # after the declaration, wherever it sits
             text = re.sub(r"(<\?xml[^>]*\?>)", lambda m: m.group(1) + "\n" + note, text, count=1)
@@ -177,7 +193,7 @@ def main():
     for dest, text, n_mc, n_br in written:
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w").write(text)
-        print(f"  {dest}: {n_mc} MCFile(s), {n_br} branch(es) vetoed")
+        print(f"  {dest}: {n_mc} MCFile(s), " + ("full selection" if a.no_veto else f"{n_br} branch(es) vetoed"))
     if missing_dv:
         print(f"WARNING: {len(set(missing_dv))} other file(s) (detector variations, ...) do not exist after --path-map, "
               f"e.g. {sorted(set(missing_dv))[0]}", file=sys.stderr)

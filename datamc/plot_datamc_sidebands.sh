@@ -12,10 +12,11 @@ PROFIT=/flare/neutrinoGPU/SBN_PROfit/marks_develop/Elephant_Vanishes/build/bin/P
 SELECTIONS="GUMP MAPLEMP"
 DETS="sbnd icarus2 icarus4"
 VARS=""                                       # default per side, below
-GUMPLE_VARS="slc_vtx_x slc_vtx_y slc_vtx_z mu_chi2_of_mu_cand prot_chi2_of_prot_cand prot_chi2_of_mu_cand mu_chi2_of_prot_cand"
-SPINE_VARS="reco_vertex_x reco_vertex_y reco_vertex_z reco_leading_muon_end_x reco_leading_muon_end_z
-            reco_leading_muon_muon_softmax reco_leading_proton_proton_softmax
-            reco_leading_muon_primary_softmax reco_leading_proton_primary_softmax reco_proton_multiplicity"
+GUMPLE_VARS="slc_vtx_x slc_vtx_y slc_vtx_z mu_chi2_of_mu_cand prot_chi2_of_prot_cand prot_chi2_of_mu_cand mu_chi2_of_prot_cand
+             mu_len"
+SPINE_VARS="reco_vertex_x reco_vertex_y reco_vertex_z reco_leading_muon_muon_softmax reco_leading_proton_proton_softmax
+            reco_leading_muon_primary_softmax reco_leading_proton_primary_softmax reco_leading_muon_length"
+SAMPLE=sideband
 MODE=abs
 TAG=""
 JOBS=8
@@ -30,8 +31,9 @@ cat <<EOF
 Usage: $(basename "$0") [options]
   --side S            gumple (Gumple-only templates, <templates>/<SEL>/) or spine (SPINE-only templates,
                       <templates>/SPINE/<run>/) ($SIDE)
-  --templates DIR     sideband templates (gumple: /flare/neutrinoGPU/SBN_PROfit/datamc_gumple_only,
-                      spine: /flare/neutrinoGPU/SBN_PROfit/datamc_spine_only)
+  --sample S          sideband (the side's non-overlapping events) or all (its full selection) ($SAMPLE)
+  --templates DIR     the templates (default /flare/neutrinoGPU/SBN_PROfit/datamc_<side>_only for the
+                      sideband, .../datamc_<side>_all for the full selection, as run_datamc_sidebands.sh writes)
   --out DIR           where the plots and logs go ($OUT)
   --profit EXE        PROfit executable ($PROFIT)
   --setup FILE        source FILE first (the script that sets up ROOT/PROfit, e.g. LD_LIBRARY_PATH)
@@ -47,7 +49,7 @@ Usage: $(basename "$0") [options]
                       A blinded detector gets only --shapeonly plots (prediction scaled to the data's
                       integral, shape-only systematics and chi2); its data cache (_data.bin) is always
                       removed, and so is the log of a successful plot (PROfit logs data counts)
-  --tag T             added to every plot name (GumpleOnly / SPINEOnly)
+  --tag T             added to every plot name (GumpleOnly / SPINEOnly; GumpleAll / SPINEAll with --sample all)
   -j, --jobs N        PROfit jobs at once ($JOBS)
   --threads N         threads per PROfit job, PROfit -n ($THREADS); jobs x threads should not exceed the cores
   --profit-args "..." further PROfit options for every job
@@ -61,6 +63,7 @@ need() { [ $# -ge 2 ] && [ -n "$2" ] || { echo "ERROR: $1 needs a value" >&2; ex
 while [ $# -gt 0 ]; do
     case "$1" in
         --side)       need "$@"; SIDE=$2; shift 2 ;;
+        --sample)     need "$@"; SAMPLE=$2; shift 2 ;;
         --templates)  need "$@"; TEMPLATES=$2; shift 2 ;;
         --out)        need "$@"; OUT=$2; shift 2 ;;
         --profit)     need "$@"; PROFIT=$2; shift 2 ;;
@@ -81,9 +84,11 @@ while [ $# -gt 0 ]; do
     esac
 done
 case "$MODE" in abs|shapeonly|both) ;; *) echo "ERROR: --mode must be abs, shapeonly or both" >&2; exit 2 ;; esac
+case "$SAMPLE" in sideband) kind=only; Kind=Only ;; all) kind=all; Kind=All ;;
+    *) echo "ERROR: --sample must be sideband or all" >&2; exit 2 ;; esac
 case "$SIDE" in
-    gumple) TEMPLATES=${TEMPLATES:-/flare/neutrinoGPU/SBN_PROfit/datamc_gumple_only}; VARS=${VARS:-$GUMPLE_VARS}; TAG=${TAG:-GumpleOnly} ;;
-    spine)  TEMPLATES=${TEMPLATES:-/flare/neutrinoGPU/SBN_PROfit/datamc_spine_only};  VARS=${VARS:-$SPINE_VARS};  TAG=${TAG:-SPINEOnly}
+    gumple) TEMPLATES=${TEMPLATES:-/flare/neutrinoGPU/SBN_PROfit/datamc_gumple_$kind}; VARS=${VARS:-$GUMPLE_VARS}; TAG=${TAG:-Gumple$Kind} ;;
+    spine)  TEMPLATES=${TEMPLATES:-/flare/neutrinoGPU/SBN_PROfit/datamc_spine_$kind};  VARS=${VARS:-$SPINE_VARS};  TAG=${TAG:-SPINE$Kind}
             SELECTIONS=SPINE ;;
     *)      echo "ERROR: --side must be gumple or spine" >&2; exit 2 ;;
 esac
@@ -126,6 +131,7 @@ declare -A ICARUS=(
     [mu_end_z]='<bins unit ="Muon end z [cm]" min="-900" max="900" nbins="25"/>'
     [p_end_x]='<bins unit ="Proton candidate end x [cm]" min="-400" max="400" nbins="20"/>'
     [p_end_z]='<bins unit ="Proton candidate end z [cm]" min="-900" max="900" nbins="25"/>'
+    [mu_len]='<bins unit ="Muon length [cm]" min="40" max="400" nbins="18"/>'
 )
 declare -A SBND=(
     [slc_vtx_x]='<bins unit ="Vertex x [cm]" min="-200" max="200" nbins="20"/>'
@@ -148,6 +154,7 @@ declare -A SPINE_COMMON=(
     [reco_leading_proton_proton_softmax]='<bins unit ="Reco Proton Score" min="0.4" max="1.0" nbins="20"/>'
     [reco_leading_muon_primary_softmax]='<bins unit ="Reco Muon Primary Score" min="0.8" max="1.0" nbins="20"/>'
     [reco_leading_proton_primary_softmax]='<bins unit ="Reco Proton Primary Score" min="0.1" max="1.0" nbins="20"/>'
+    [reco_leading_muon_length]='<bins unit ="Muon length [cm]" min="40" max="400" nbins="18"/>'
     [reco_proton_multiplicity]='<bins unit ="Reco proton multiplicity" min="0.5" max="5.5" nbins="5"/>'
 )
 declare -A SPINE_SBND=(
@@ -191,7 +198,7 @@ files_of() {       # files_of DET SEL -> "mc data" (relative to the templates di
 }
 throttle() { while (( $(jobs -rp | wc -l) >= JOBS )); do wait -n || true; done; }
 
-mkdir -p "$OUT" && cd "$OUT"
+mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd) && cd "$OUT"   # absolute: later paths are built from it
 cores=$(nproc 2>/dev/null || echo 0)
 if [ "$cores" -gt 0 ] && [ $((JOBS * THREADS)) -gt "$cores" ]; then
     echo "WARNING: $JOBS jobs x $THREADS threads > $cores cores: oversubscribed, likely slower" >&2
