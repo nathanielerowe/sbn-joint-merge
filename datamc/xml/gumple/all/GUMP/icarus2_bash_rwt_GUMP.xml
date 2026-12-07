@@ -1,0 +1,321 @@
+<?xml version="1.0" ?>
+<!-- full Gumple selection (make_sideband_templates.py --side gumple --no-veto), files from the DataMC merge -->
+
+<mode name="nu" />
+
+<!--detector name="ICARUS4" pot="2e20"/-->
+<detector name="ICARUS2" plotname="Gumple ICARUS2 GUMP" pot="1.687e19"/>
+
+<!--detector name="SBND" pot="4.57e18"/--> 
+
+<!--
+<detector name="SBND" pot="4.57e18"/>
+<detector name="ICARUS2" pot="1.985e19"/>
+<detector name="ICARUS4" pot="1.916e19"/>
+-->
+<channel name="numu" unit="Reconstructed Neutrino Energy [GeV]">
+    <!--bins unit="RecoE" edges="0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.5"/-->
+    BINS
+    <bins unit = "True L/E" min="0" max="3" nbins="250" plot="false"/>
+    <bins unit = "True E [GeV]" min="0.3" max="3.0" nbins="20"  plot="false"/>
+
+    <subchannel name="Run2intime"    plotname="Intime"        color="#E570FF"/>
+    <subchannel name="Run2dirt"    plotname="Dirt"        color="#FF6961"/>
+    <subchannel name="Run2cos"    plotname="OOT"        color="#E37400"/> 
+    <subchannel name="Run2numunc"     plotname="#nu_{#mu}NC"             color="#0645F4"/> 
+    <subchannel name="Run2nue"  plotname="#nu_{e}"     color="#34A853"/>
+    <subchannel name="Run2numucc" plotname="#nu_{#mu}CC"   color="#99CCFF"/>
+
+</channel>
+
+<model tag="SBL_2flav_numudis">
+    <rule index="0" name="No Osc"/>
+    <rule index="1" name="Numu Disapp"/>
+    <parameter variable_index = "1" name="L/E"/>
+</model>
+
+
+
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_datamc_rw30/gumple/GUMP/ICARUSRun2_SpringMCOverlay_rewgt_*_sbruce.root" scale = "1" pot="1.156e21">  <!-- 2.172e21 -->
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch
+        associated_subchannel = "nu_ICARUS2_numu_Run2numucc"
+        model_rule            = "1"
+        additional_weight     = "((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt"
+        >
+        <variable>BRANCH</variable>
+        <variable>baseline/(nu_E*1000.0)</variable>
+	    <variable>nu_E</variable>
+
+    </branch>
+    <branch
+        associated_subchannel = "nu_ICARUS2_numu_Run2numunc"
+        model_rule            = "1"
+        additional_weight     = "((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt"
+        >
+        <variable>BRANCH</variable>
+        <variable>baseline/(nu_E*1000.0)</variable>
+	    <variable>nu_E</variable>
+
+    </branch>
+    <branch
+        associated_subchannel = "nu_ICARUS2_numu_Run2nue"
+        model_rule            = "0"
+        additional_weight     = "((true_pdg == 12 || true_pdg == -12))*cvwgt"
+        >
+        <variable>BRANCH</variable>
+        <variable>baseline/(nu_E*1000.0)</variable>
+	    <variable>nu_E</variable>
+
+    </branch>    
+    <branch
+        associated_subchannel = "nu_ICARUS2_numu_Run2cos"
+        model_rule            = "0"
+        additional_weight     = "(true_iscosmic == 1)*cvwgt"
+        >
+        <variable>BRANCH</variable>
+	    <variable>0.0</variable>
+	    <variable>0.0</variable>
+
+    </branch>
+</MCFile>
+
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_datamc_rw30/gumple/GUMP/ICARUS_SpringRun2BNBOff_unblind_sbruce.root" scale = "1" pot="1.774e20"> <!-- 4.024e19-->
+    <branch
+        associated_subchannel = "nu_ICARUS2_numu_Run2intime"
+        model_rule            = "0"
+        incl_systematics      = "false"
+        >
+        <variable>BRANCH</variable>
+	    <variable>0.0</variable>
+	    <variable>0.0</variable>
+
+    </branch>
+</MCFile>
+
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_datamc_rw30/gumple/GUMP/ICARUSRun2_Spring_Overlay_Dirt_sbruce.root" scale = "1" pot="1.342e21"> <!-- 1.683e21-->
+    <branch
+        associated_subchannel = "nu_ICARUS2_numu_Run2dirt"
+        model_rule            = "0"
+        incl_systematics      = "true"
+        >
+        <variable>BRANCH</variable>
+	    <variable>0.0</variable>
+	    <variable>0.0</variable>
+
+    </branch>
+</MCFile>
+
+<DetVarFiles>
+
+
+	<DetVarSection treename="SelectedEvents">
+	<!--DetVarSection treename="events/selectedAll" cv_variation_matching_vars="Run,Subrun,Evt" extra_weight="selected"-->
+
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_WMXThetaXWNominal_sbruce.root" pot="1" />
+        <variation name="WM-Xtheta_xw_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_WMXThetaXW_sbruce.root" pot="1" knobval="+1"/>    <!-- 1.2245e21 -->
+
+		<subchannel>nu_ICARUS2_numu_Run2intime</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2dirt</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2cos</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2numunc</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2nue</subchannel> 
+        <subchannel>nu_ICARUS2_numu_Run2numucc</subchannel>
+
+	</DetVarSection>
+
+	<DetVarSection treename="SelectedEvents">
+	<!--DetVarSection treename="events/selectedAll" cv_variation_matching_vars="Run,Subrun,Evt" extra_weight="selected"-->
+
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_WMYZNominal_sbruce.root" pot="1" />
+        <variation name="WM-YZ_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_WMYZ_sbruce.root" pot="1" knobval="+1"/>                 <!-- 2.1768e21 -->
+
+		<subchannel>nu_ICARUS2_numu_Run2intime</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2dirt</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2cos</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2numunc</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2nue</subchannel> 
+        <subchannel>nu_ICARUS2_numu_Run2numucc</subchannel>
+
+	</DetVarSection>
+
+
+	<DetVarSection treename="SelectedEvents">
+	<!--DetVarSection treename="events/selectedAll" cv_variation_matching_vars="Run,Subrun,Evt" extra_weight="selected"-->
+
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_SCENominal_sbruce.root" pot="1" />
+        <variation name="SCE_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_SCE_sbruce.root" pot="1" knobval="+1"/>                    <!-- 2.1717e21 -->
+
+		<subchannel>nu_ICARUS2_numu_Run2intime</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2dirt</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2cos</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2numunc</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2nue</subchannel> 
+        <subchannel>nu_ICARUS2_numu_Run2numucc</subchannel>
+
+	</DetVarSection>
+
+	<DetVarSection treename="SelectedEvents">
+	<!--DetVarSection treename="events/selectedAll" cv_variation_matching_vars="Run,Subrun,Evt" extra_weight="selected"-->
+
+		<cv filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_BINDNominal_sbruce.root" pot="1" />
+        <variation name="WCathode_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_WestCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="ECathode_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_EastCathode_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="z0_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_Z=0_TRKSPLT_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="Gain_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_GainHi_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="Gain_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_GainLow_sbruce.root" pot="1" knobval="-1"/>
+        <variation name="Smear_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_SmeareddEdx_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="BiasdEdx_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_BiaseddEdx_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="Trigger_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_TrigEffPls_sbruce.root" pot="1" knobval="+1"/>
+        <variation name="Trigger_icarus2"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_TrigEffMin_sbruce.root" pot="1" knobval="-1"/>
+        <variation name="BIND"    filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/sbruce_trees/ICARUSRun2_BIND_sbruce.root" pot="1" knobval="+1"/>
+
+		<subchannel>nu_ICARUS2_numu_Run2intime</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2dirt</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2cos</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2numunc</subchannel>
+		<subchannel>nu_ICARUS2_numu_Run2nue</subchannel> 
+        <subchannel>nu_ICARUS2_numu_Run2numucc</subchannel>
+
+
+	</DetVarSection>
+
+</DetVarFiles>
+
+
+
+<variation_list>
+    <systematic type="spline" tag="SF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Spectral Function Bin 0">multisigma_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin0</systematic>
+    <systematic type="spline" tag="SF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Spectral Function Bin 1">multisigma_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin1</systematic>
+    <systematic type="spline" tag="SF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Spectral Function Bin 2">multisigma_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin2</systematic>
+    <systematic type="spline" tag="SF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Spectral Function Bin 3">multisigma_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin3</systematic>
+    <systematic type="spline" tag="SF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Spectral Function Bin 4">multisigma_CCQETemplateReweight_SBN_v3_LFGToSF_q0bin4</systematic>
+
+    <systematic type="spline" tag="HF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Hartree Fock Bin 0">multisigma_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin0</systematic>
+    <systematic type="spline" tag="HF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Hartree Fock Bin 1">multisigma_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin1</systematic>
+    <systematic type="spline" tag="HF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Hartree Fock Bin 2">multisigma_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin2</systematic>
+    <systematic type="spline" tag="HF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Hartree Fock Bin 3">multisigma_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin3</systematic>
+    <systematic type="spline" tag="HF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="Hartree Fock Bin 4">multisigma_CCQETemplateReweight_SBN_v3_LFGToHF_q0bin4</systematic>
+
+    <systematic type="spline" tag="CRPA" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CRPA Bin 0">multisigma_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin0</systematic>
+    <systematic type="spline" tag="CRPA" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CRPA Bin 1">multisigma_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin1</systematic>
+    <systematic type="spline" tag="CRPA" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CRPA Bin 2">multisigma_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin2</systematic>
+    <systematic type="spline" tag="CRPA" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CRPA Bin 3">multisigma_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin3</systematic>
+    <systematic type="spline" tag="CRPA" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CRPA Bin 4">multisigma_CCQETemplateReweight_SBN_v3_HFToCRPA_q0bin4</systematic>
+
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="QEInterference Bin 0">multisigma_QEInterference_SBN_v3_QEIntf_dial_0</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="QEInterference Bin 1">multisigma_QEInterference_SBN_v3_QEIntf_dial_1</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="QEInterference Bin 2">multisigma_QEInterference_SBN_v3_QEIntf_dial_2</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="QEInterference Bin 3">multisigma_QEInterference_SBN_v3_QEIntf_dial_3</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="QEInterference Bin 4">multisigma_QEInterference_SBN_v3_QEIntf_dial_4</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="QEInterference Bin 5">multisigma_QEInterference_SBN_v3_QEIntf_dial_5</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CoulombCCQE">GENIEReWeight_SBN_v1_multisigma_CoulombCCQE</systematic>
+    <systematic type="spline" tag="QE" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="VecFFCCQEshape">GENIEReWeight_SBN_v1_multisigma_VecFFCCQEshape</systematic>
+
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrG4LoE_N">multisigma_GENIEReWeight_SBN_v3_FrG4LoE_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrG4M1E_N">multisigma_GENIEReWeight_SBN_v3_FrG4M1E_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrG4M2E_N">multisigma_GENIEReWeight_SBN_v3_FrG4M2E_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrG4HiE_N">multisigma_GENIEReWeight_SBN_v3_FrG4HiE_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrINCLLoE_N">multisigma_GENIEReWeight_SBN_v3_FrINCLLoE_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrINCLM1_N">multisigma_GENIEReWeight_SBN_v3_FrINCLM1E_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrINCLM2_N">multisigma_GENIEReWeight_SBN_v3_FrINCLM2E_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrINCLHi_N">multisigma_GENIEReWeight_SBN_v3_FrINCLHiE_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MFPLoE_N">multisigma_GENIEReWeight_SBN_v3_MFPLoE_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MFPM1E_N">multisigma_GENIEReWeight_SBN_v3_MFPM1E_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MFPM2E_N">multisigma_GENIEReWeight_SBN_v3_MFPM2E_N</systematic>
+    <systematic type="spline" tag="Nucleon FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MFPHiE_N">multisigma_GENIEReWeight_SBN_v3_MFPHiE_N</systematic>
+    <systematic type="spline" tag="Pion FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MFP_pi">GENIEReWeight_SBN_v1_multisigma_MFP_pi</systematic>
+    <systematic type="spline" tag="Pion FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrAbs_pi">GENIEReWeight_SBN_v1_multisigma_FrAbs_pi</systematic>
+    <systematic type="spline" tag="Pion FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrInel_pi">GENIEReWeight_SBN_v1_multisigma_FrInel_pi</systematic>
+    <systematic type="spline" tag="Pion FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrCEx_pi">GENIEReWeight_SBN_v1_multisigma_FrCEx_pi</systematic>
+    <systematic type="spline" tag="Pion FSI" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="FrPiProd_pi">GENIEReWeight_SBN_v1_multisigma_FrPiProd_pi</systematic>
+
+    <systematic type="spline" tag="AxialFF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="ZExpPCA_b1">multisigma_ZExpPCAWeighter_SBN_v3_MvA_b1</systematic>
+    <systematic type="spline" tag="AxialFF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="ZExpPCA_b2">multisigma_ZExpPCAWeighter_SBN_v3_MvA_b2</systematic>
+    <systematic type="spline" tag="AxialFF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="ZExpPCA_b3">multisigma_ZExpPCAWeighter_SBN_v3_MvA_b3</systematic>
+    <systematic type="spline" tag="AxialFF" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="ZExpPCA_b4">multisigma_ZExpPCAWeighter_SBN_v3_MvA_b4</systematic>
+
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MaNCRES">GENIEReWeight_SBN_v1_multisigma_MaNCRES</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MaCCRES">GENIEReWeight_SBN_v1_multisigma_MaCCRES</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MvCCRES">GENIEReWeight_SBN_v1_multisigma_MvCCRES</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MvNCRES">GENIEReWeight_SBN_v1_multisigma_MvNCRES</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="ThetaDelta2NRad">GENIEReWeight_SBN_v1_multisigma_ThetaDelta2NRad</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="ThetaDelta2Npi">GENIEReWeight_SBN_v1_multisigma_Theta_Delta2Npi</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="RDecBR1eta">GENIEReWeight_SBN_v1_multisigma_RDecBR1eta</systematic>
+    <systematic type="spline" tag="RES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="RDecBR1gamma">GENIEReWeight_SBN_v1_multisigma_RDecBR1gamma</systematic>
+
+    <systematic name="BIND" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="Bind" tag="OtherXSec" />
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="AhtBY">GENIEReWeight_SBN_v1_multisigma_AhtBY</systematic>
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="BhtBY">GENIEReWeight_SBN_v1_multisigma_BhtBY</systematic>
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CV1uBY">GENIEReWeight_SBN_v1_multisigma_CV1uBY</systematic>
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CV2uBY">GENIEReWeight_SBN_v1_multisigma_CV2uBY</systematic>
+
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="CCCOH">GENIEReWeight_SBN_v1_multisigma_NormCCCOH</systematic>
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NCCOH">GENIEReWeight_SBN_v1_multisigma_NormNCCOH</systematic>
+
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MaNCEL">GENIEReWeight_SBN_v1_multisigma_MaNCEL</systematic>
+    <systematic type="spline" tag="OtherXSec" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="EtaNCEL">GENIEReWeight_SBN_v1_multisigma_EtaNCEL</systematic>
+
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NormCCMEC">GENIEReWeight_SBN_v1_multisigma_NormCCMEC</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NormNCMEC">GENIEReWeight_SBN_v1_multisigma_NormNCMEC</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="DecayAngMEC">GENIEReWeight_SBN_v1_multisigma_DecayAngMEC</systematic>
+
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Valencia Bin 0">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin0</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Valencia Bin 1">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin1</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Valencia Bin 2">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin2</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Valencia Bin 3">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToVal_MECResponse_q0bin3</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Martini Bin 0">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin0</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Martini Bin 1">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin1</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Martini Bin 2">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin2</systematic>
+    <systematic type="spline" tag="MEC" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="MEC Martini Bin 3">multisigma_MECq0q3InterpWeighting_SBN_v3_SuSAToMar_MECResponse_q0bin3</systematic>
+
+    <systematic type="covariance" tag="G4" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="G4piminus">multisim_reinteractions_piminus_Geant4</systematic>
+    <systematic type="covariance" tag="G4" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="G4piplus">multisim_reinteractions_piplus_Geant4</systematic>
+    <systematic type="covariance" tag="G4" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="G4proton">multisim_reinteractions_proton_Geant4</systematic>
+
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvpCC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvpCC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvpCC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvpCC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvpNC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvpNC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvpNC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvpNC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvnCC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvnCC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvnCC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvnCC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvnNC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvnNC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvnNC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvnNC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarpCC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpCC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarpCC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpCC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarpNC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpNC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarpNC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarpNC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarnCC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnCC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarnCC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnCC2pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarnNC1pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnNC1pi</systematic>
+    <systematic type="covariance" tag="NonRES" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="NonRESBGvbarnNC2pi">GENIEReWeight_SBN_v1_multisim_NonRESBGvbarnNC2pi</systematic>
+
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="nucleoninexsec">multisim_nucleoninexsec_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="kminus">multisim_kminus_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="kzero">multisim_kzero_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="piontotxsec">multisim_piontotxsec_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="horncurrent">multisim_horncurrent_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="piplus">multisim_piplus_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="piminus">multisim_piminus_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="pioninexsec">multisim_pioninexsec_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="pionqexsec">multisim_pionqexsec_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="kplus">multisim_kplus_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="nucleontotxsec">multisim_nucleontotxsec_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="nucleonqexsec">multisim_nucleonqexsec_Flux</systematic>
+    <systematic type="covariance" tag="Flux" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="expskin">multisim_expskin_Flux</systematic>
+
+    <systematic type="norm" tag="ICARUS Run 2 Det" plotname="ICARUSRun2 Dirt">nu_ICARUS2_numu_Run2dirt:1.0</systematic>
+    <systematic name="SCE_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 SCE" tag="ICARUS Run 2 Det" />
+    <systematic name="Smear_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUSRun2Smear" tag="ICARUS Run 2 Det" />
+    <systematic name="BiasdEdx_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUSRun2Bias" tag="ICARUS Run 2 Det" />
+    <systematic name="Gain_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="ICARUSRun2Gain" tag="ICARUS Run 2 Det" />
+    <systematic name="Trigger_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="-1, 1" plotname="ICARUSRun2 Trig Eff" tag="ICARUS Run 2 Det" />
+    <systematic name="WM-Xtheta_xw_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 XThetaXW" tag="ICARUS Run 2 Det" />
+    <systematic name="WM-YZ_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run2 YZ" tag="ICARUS Run 2 Det" />
+    <systematic name="z0_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 Trk Split Z=0" tag="ICARUS Run 2 Det" />
+    <systematic name="ECathode_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 Trk Split East Cathode" tag="ICARUS Run 2 Det" />
+    <systematic name="WCathode_icarus2" smooth="1" apply_to_subchannel="_Run2(numucc|nue|numunc)$" type="spline" xvar="var0" binning="var0" mirror="false" restrict="0, 1" plotname="ICARUS Run 2 Trk Split West Cathode" tag="ICARUS Run 2 Det" />
+    <systematic type="spline" tag="POT" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="POT ICARUS Run2 Toroid">multisigma_ICARUSRun2_POTToroid</systematic>
+    <systematic type="spline" tag="POT" apply_to_subchannel="_Run2(numucc|nue|numunc)$" plotname="POT ICARUS Run2 FOM">multisigma_ICARUSRun2_POTFOM</systematic>
+</variation_list>

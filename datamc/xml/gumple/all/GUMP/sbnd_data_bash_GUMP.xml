@@ -1,0 +1,38 @@
+
+<?xml version="1.0" ?>
+<!-- full Gumple selection (make_sideband_templates.py --side gumple --no-veto), files from the DataMC merge -->
+
+<!--specifies neutrino mode or antineutrino mode-->
+<mode name="nu" />
+
+<!--detector name="ICARUS2" pot="1.985e19"/-->
+
+<detector name="SBND" plotname="Gumple SBND GUMP" pot="4.507e18"/>
+
+
+
+<channel name="numu" unit="Reconstructed Neutrino Energy [GeV]">
+    <!--bins unit="RecoE" edges="0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.5"/-->
+    BINS
+    <bins unit = "True L/E" min="0" max="3" nbins="250" plot="false"/>
+    <bins unit = "True E [GeV]" min="0.3" max="3.0" nbins="20"  plot="false"/>
+
+    <subchannel name="data" plotname="Data" color="#99CCFF"/>
+
+</channel>
+
+<!--MCFile treename="SelectedEvents" filename="/exp/sbnd/data/users/nrowe/sbn-rewgted-22-new/GUMP/SBND_SpringBNBData_Fixed_Dev_sbruce.root" scale = "1" pot="4.574e18"-->  
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/merged_datamc_rw30/gumple/GUMP/SBND_SpringBNBData_Fixed_Dev_sbruce.root" scale = "1" pot="4.507e18">  
+<!--MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/SBND_SpringBNBData_FullOnBeam_sbruce.root" scale = "1" pot="8.3722e19"-->  
+    <branch
+        associated_subchannel = "nu_SBND_numu_data"
+        incl_systematics      = "false"
+        model_rule            = "0"
+    >
+        <variable>BRANCH</variable>
+	    <variable>0.0</variable>
+	    <variable>0.0</variable>
+
+
+    </branch>
+</MCFile>
