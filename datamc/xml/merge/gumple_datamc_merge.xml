@@ -1,0 +1,155 @@
+<?xml version="1.0" ?>
+<!-- written by make_datamc_merge_inputs.py: the files of the Gumple DataMC templates, for make_overlap_friends.py -->
+<mode name="nu" />
+<variation_list>
+</variation_list>
+
+<!-- GUMP ICARUS2: icarus2_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUSRun2_SpringMCOverlay_rewgt_*_sbruce.root">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch associated_subchannel="nu_ICARUS2_numu1p_Run2numucc" additional_weight="((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS2_numu1p_Run2numunc" additional_weight="((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS2_numu1p_Run2nue" additional_weight="((true_pdg == 12 || true_pdg == -12))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS2_numu1p_Run2cos" additional_weight="(true_iscosmic == 1)*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS2: icarus2_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUS_SpringRun2BNBOff_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS2_numu1p_Run2intime" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS2: icarus2_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUSRun2_Spring_Overlay_Dirt_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS2_numu1p_Run2dirt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS4: icarus4_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUSRun4_SpringMCOverlay_rewgt_*_sbruce.root">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch associated_subchannel="nu_ICARUS4_numu1p_Run4numucc" additional_weight="((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS4_numu1p_Run4numunc" additional_weight="((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS4_numu1p_Run4nue" additional_weight="((true_pdg == 12 || true_pdg == -12))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS4_numu1p_Run4cos" additional_weight="(true_iscosmic == 1)*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS4: icarus4_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUS_SpringRun4BNBOff_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS4_numu1p_Run4intime" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS4: icarus4_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUSRun4_Spring_Overlay_Dirt_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS4_numu1p_Run4dirt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS4: icarus4_data_bash_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUS_SpringRun4BNB_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS4_numu1p_data" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP ICARUS2: icarus_data2_bash_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/ICARUS_SpringRun2BNB_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS2_numu1p_data" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP SBND: sbnd_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/SBNDMCCV_*_sbruce.root">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch associated_subchannel="nu_SBND_numu1p_Run1numucc" additional_weight="((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_SBND_numu1p_Run1numunc" additional_weight="((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_SBND_numu1p_Run1nue" additional_weight="((true_pdg == 12 || true_pdg == -12))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_SBND_numu1p_Run1cos" additional_weight="(true_iscosmic == 1)*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP SBND: sbnd_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/SBND_SpringBNBOffData_sbruce.root">
+    <branch associated_subchannel="nu_SBND_numu1p_Run1intime" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP SBND: sbnd_bash_rwt_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/SBND_SpringLowEMC_sbruce.root">
+    <branch associated_subchannel="nu_SBND_numu1p_Run1dirt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- GUMP SBND: sbnd_data_bash_GUMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/GUMP/SBND_SpringBNBData_Fixed_Dev_sbruce.root">
+    <branch associated_subchannel="nu_SBND_numu1p_data" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS2: icarus2_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUSRun2_SpringMCOverlay_rewgt_*_sbruce.root">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch associated_subchannel="nu_ICARUS2_numuMP_Run2numucc" additional_weight="((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS2_numuMP_Run2numunc" additional_weight="((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS2_numuMP_Run2nue" additional_weight="((true_pdg == 12 || true_pdg == -12))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS2_numuMP_Run2cos" additional_weight="(true_iscosmic == 1)*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS2: icarus2_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUS_SpringRun2BNBOff_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS2_numuMP_Run2intime" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS2: icarus2_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUSRun2_Spring_Overlay_Dirt_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS2_numuMP_Run2dirt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS4: icarus4_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUSRun4_SpringMCOverlay_rewgt_*_sbruce.root">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch associated_subchannel="nu_ICARUS4_numuMP_Run4numucc" additional_weight="((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS4_numuMP_Run4numunc" additional_weight="((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS4_numuMP_Run4nue" additional_weight="((true_pdg == 12 || true_pdg == -12))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_ICARUS4_numuMP_Run4cos" additional_weight="(true_iscosmic == 1)*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS4: icarus4_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUS_SpringRun4BNBOff_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS4_numuMP_Run4intime" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS4: icarus4_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUSRun4_Spring_Overlay_Dirt_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS4_numuMP_Run4dirt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS4: icarus4_data_bash_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUS_SpringRun4BNB_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS4_numuMP_data" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP ICARUS2: icarus_data2_bash_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/ICARUS_SpringRun2BNB_unblind_sbruce.root">
+    <branch associated_subchannel="nu_ICARUS2_numuMP_data" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP SBND: sbnd_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/SBNDMCCV_*_sbruce.root">
+    <friend treename="multisigmaTree" />
+    <friend treename="multisimTree" />
+    <branch associated_subchannel="nu_SBND_numuMP_Run1numucc" additional_weight="((!true_isnc) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_SBND_numuMP_Run1numunc" additional_weight="((true_isnc == 1) && (true_pdg == 14 || true_pdg == -14))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_SBND_numuMP_Run1nue" additional_weight="((true_pdg == 12 || true_pdg == -12))*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+    <branch associated_subchannel="nu_SBND_numuMP_Run1cos" additional_weight="(true_iscosmic == 1)*cvwgt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP SBND: sbnd_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/SBND_SpringBNBOffData_sbruce.root">
+    <branch associated_subchannel="nu_SBND_numuMP_Run1intime" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP SBND: sbnd_bash_rwt_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/SBND_SpringLowEMC_sbruce.root">
+    <branch associated_subchannel="nu_SBND_numuMP_Run1dirt" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
+
+<!-- MAPLEMP SBND: sbnd_data_bash_MAPLEMP.xml -->
+<MCFile treename="SelectedEvents" filename="/flare/neutrinoGPU/SBN_PROfit/sBruce/Dec2/sbn-rewgted-30/MAPLEMP/SBND_SpringBNBData_Fixed_Dev_sbruce.root">
+    <branch associated_subchannel="nu_SBND_numuMP_data" incl_systematics="false"><variable>0</variable></branch>
+</MCFile>
