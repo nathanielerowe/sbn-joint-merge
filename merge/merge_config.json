@@ -66,7 +66,7 @@
       ["ToroidCalibration_icarus_Run2", "ToroidCalibration_icarus_Run4", 0.739]
     ],
 
-    "_cross_correlations": "(Gumple knob, SPINE knob[, rho]): the same physical uncertainty, correlated rho (default cross_rho). Split splines are added automatically. A knob may have several partners; the prior must stay positive definite.",
+    "_cross_correlations": "(Gumple knob, SPINE knob[, rho]): the same physical uncertainty, correlated rho (default cross_rho). Detector systematics are deliberately NOT correlated between the analyses. Split splines are added automatically. A knob may have several partners; the prior must stay positive definite.",
     "_pot": "POT toroid (loaddf.py, Nov 2026). The two analyses' toroid correlation models disagree (Gumple Nov17: SBND~ICARUS Run4 0.94-0.98, Run2~others ~0.7; SPINE: SBND~Run4 0.33), and no cross-correlation satisfies both, so ONE model is used: Gumple's 4x4 toroid correlations. SPINE's ICARUS Run2/Run4 knobs are Gumple's dials; its SBND knob is the POT-weighted sum of Gumple's Run1p1/Run1p2 (f = 0.3527/0.6473, Toroid +1 sigma 0.0043/0.0041). All 12 Gumple~SPINE toroid pairs follow from that (x 0.99), and correlation_overrides replaces SPINE's own toroid correlations by the same model. 4 decimals keep the prior positive definite. FOM dials have no SPINE counterpart and keep Gumple's own correlations.",
     "cross_correlations": [
       ["multisigma_SBNDRun1p1_POTToroid", "ToroidCalibration_sbnd_Run1", 0.9587],
@@ -81,14 +81,7 @@
       ["multisigma_ICARUSRun4_POTToroid", "ToroidCalibration_sbnd_Run1", 0.9751],
       ["multisigma_ICARUSRun4_POTToroid", "ToroidCalibration_icarus_Run2", 0.7316],
       ["multisigma_ICARUSRun4_POTToroid", "ToroidCalibration_icarus_Run4", 0.99],
-      ["BIND", "BindingEnergy_SBN"],
-      ["Trigger_sbnd", "TriggerEmulation_sbnd_Run1"], ["WM-Xtheta_xw_sbnd", "WireModxThetaXW_sbnd_Run1"],
-      ["WM-YZ_sbnd", "MattModYZ_sbnd_Run1"], ["Dent_sbnd", "DENT_sbnd_Run1"], ["Gain_sbnd", "ChargeScale15_sbnd_Run1"],
-      ["SCE_icarus2", "SCE_icarus_Run2"], ["Trigger_icarus2", "TriggerEmulation_icarus_Run2"],
-      ["WM-Xtheta_xw_icarus2", "WireModxThetaXW_icarus_Run2"], ["WM-YZ_icarus2", "WireModYZ_icarus_Run2"],
-      ["Gain_icarus2", "ChargeScale_icarus_Run2"], ["SCE_icarus4", "SCE_icarus_Run4"],
-      ["Trigger_icarus4", "TriggerEmulation_icarus_Run4"], ["WM-Xtheta_xw_icarus4", "WireModxThetaXW_icarus_Run4"],
-      ["WM-YZ_icarus4", "WireModYZ_icarus_Run4"], ["Gain_icarus4", "ChargeScale_icarus_Run4"]
+      ["BIND", "BindingEnergy_SBN"]
     ]
   }
 }

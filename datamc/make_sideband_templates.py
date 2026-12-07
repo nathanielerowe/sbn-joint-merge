@@ -4,6 +4,13 @@
 With --no-veto it writes the FULL selections instead, on the same merged files and with the same
 layout and labels (minus "-only"), for comparisons of the sideband with the whole selection.
 
+Detector systematics are kept, as in the combined-fit XMLs: their responses come from each analysis's
+full selection, so for a sideband they are an approximation (its events are not a random subset of the
+selection), and they only hold for variables the responses were evaluated in (Gumple's DetVar samples:
+any variable; SPINE's histograms: their own variable). --no-detsys removes them: DetVar sections and the
+entries they feed (Gumple), hist1d / hist2d entries and HistVar sections (SPINE), and correlations
+involving them.
+
 Normally run by run_datamc_sidebands.sh, after the DataMC merge. For each template (MC and data) it
 writes a copy with the SAME file name, so the plotting runs on it unchanged:
   --side gumple  Gumple's rendered templates -> --out/<SEL>/ (SEL = GUMP / MAPLEMP / MAPLENP)
@@ -28,8 +35,7 @@ In each copy:
   - BRANCH / BINS placeholders and comments are left untouched.
 
   python3 make_sideband_templates.py --templates $OUT/GUMP/*.xml $OUT/MAPLEMP/*.xml \\
-      --manifest merge_manifest_datamc.json --out $OUT_GO \\
-      --path-map /exp/sbnd/data/users/nrowe/sbn-rewgted-28=/flare/.../sbn-rewgted-28
+      --manifest merge_manifest_datamc.json --out $OUT_GO
   python3 make_sideband_templates.py --side spine --templates spine_templates/*/*.xml \\
       --manifest merge_manifest_datamc.json --out $OUT_SO       # needs the merge run with --write both
 """
@@ -87,6 +93,30 @@ def label_detectors(text, analysis, selection=""):
     return re.sub(r"<detector\b[^>]*>", one, text)
 
 
+def strip_detsys(text):
+    """(text without detector systematics, their names). Removes the DetVarFiles / HistVarFiles blocks,
+    the variation-list entries they feed or that are hist1d / hist2d, and correlations naming them.
+    Works on text whose comments are hidden."""
+    names = set()
+    for blk in re.findall(r"<DetVarFiles\b.*?</DetVarFiles>", text, re.S):
+        names |= set(re.findall(r'<variation\b[^>]*?\bname\s*=\s*"([^"]+)"', blk))
+    names |= set(re.findall(r'<HistVarSection\b[^>]*?\bname\s*=\s*"([^"]+)"', text))
+    text = re.sub(r"\s*<(DetVarFiles|HistVarFiles)\b.*?</\1>", "", text, flags=re.S)
+
+    def entry(m):                                          # one <systematic>/<allowlist> of the variation list
+        e = m.group(0)
+        inner = re.search(r">\s*([^<]*?)\s*</", e)
+        name = attr(e, "name") or (inner.group(1) if inner else "")
+        if name in names or attr(e, "type") in ("hist1d", "hist2d"):
+            names.add(name)
+            return ""
+        return e
+    text = re.sub(r"\s*<(systematic|allowlist)\b[^>]*?(?:/>|>[^<]*</\1>)", entry, text)
+    text = re.sub(r"\s*<correlation>\s*(\S+)\s+(\S+)\s+[^<]*</correlation>",
+                  lambda m: "" if m.group(1) in names or m.group(2) in names else m.group(0), text)
+    return text, names
+
+
 def selection_of(path, side):
     """Output subdirectory: GUMP / MAPLEMP / ... for Gumple, SPINE/<template directory> for SPINE."""
     if side == "spine":                            # sbnd_run1/, icarus_run2/, ...
@@ -109,6 +139,9 @@ def main():
     ap.add_argument("--no-veto", action="store_true",
                     help="the full selection: no veto, DetVar sections as they are; detector labelled "
                          "\"Gumple ...\" / \"SPINE ...\" instead of \"Gumple-only ...\" / \"SPINE-only ...\"")
+    ap.add_argument("--no-detsys", action="store_true",
+                    help="remove the detector systematics (kept by default: full-selection responses, an "
+                         "approximation for a sideband)")
     ap.add_argument("--no-tested-check", action="store_true",
                     help="veto only on the other side's flag, also keeping entries the merge's selection of this "
                          "side never tested (only correct if the templates use exactly the merge's selection)")
@@ -152,13 +185,16 @@ def main():
             return b.replace("<branch", f'<branch weight_2="{veto_expr}"', 1)
         return re.sub(r"<branch\b.*?</branch>", lambda m: veto(m.group(0)), mc, flags=re.S)
 
-    written, missing_dv = [], []
+    written, missing_dv, detsys_dropped = [], [], set()
     for tpl in sorted(a.templates):
         sel = selection_of(tpl, side)
         part, saved = hide_comments(open(tpl).read())
         part = re.sub(r"<MCFile\b.*?</MCFile>", lambda m: rewrite_mcfile(m.group(0), tpl), part, flags=re.S)
         if not a.no_veto:
             part = re.sub(r"<DetVarSection\b(?![^>]*include_only_weights)", '<DetVarSection include_only_weights="1"', part)
+        if a.no_detsys:
+            part, dropped = strip_detsys(part)
+            detsys_dropped.update(dropped)
         label = ANALYSIS[side] if a.no_veto else WHAT[side]   # "Gumple" / "Gumple-only"
         part = label_detectors(part, label, sel if side == "gumple" else "")
 
@@ -197,6 +233,8 @@ def main():
     if missing_dv:
         print(f"WARNING: {len(set(missing_dv))} other file(s) (detector variations, ...) do not exist after --path-map, "
               f"e.g. {sorted(set(missing_dv))[0]}", file=sys.stderr)
+    if detsys_dropped:
+        print(f"  detector systematics removed: {', '.join(sorted(detsys_dropped))}")
     print(f"templates written under {a.out}")
 
 

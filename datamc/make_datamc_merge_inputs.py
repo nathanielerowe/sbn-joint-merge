@@ -17,8 +17,7 @@ files the templates point at. This writes the three inputs for that merge:
                             matched with data) and spine_fakedata = null (no reBruce needed here)
 
   python3 make_datamc_merge_inputs.py --templates $OUT/GUMP/*.xml $OUT/MAPLEMP/*.xml \\
-      --spine-xml spine_icarus_combined.xml --config merge_config.json \\
-      --path-map /exp/sbnd/data/users/nrowe/sbn-rewgted-28=/flare/.../sbn-rewgted-28
+      --spine-xml spine_icarus_combined.xml --config merge_config.json
 
 then
   python3 make_overlap_friends.py --gumple gumple_datamc_merge.xml --spine spine_datamc_merge.xml \\
@@ -93,7 +92,7 @@ def main():
     ap.add_argument("--spine-xml", required=True)
     ap.add_argument("--config", required=True, help="merge_config.json")
     ap.add_argument("--path-map", action="append", default=[], metavar="OLD=NEW",
-                    help="rewrite file paths starting with OLD (the templates' Fermilab paths) to NEW; repeatable")
+                    help="rewrite file paths starting with OLD to NEW; repeatable")
     ap.add_argument("--spine-data-tree", default="selected", help="tree name inside SPINE's data directories")
     ap.add_argument("--out-gumple", default="gumple_datamc_merge.xml")
     ap.add_argument("--out-spine", default="spine_datamc_merge.xml")

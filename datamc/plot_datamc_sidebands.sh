@@ -12,10 +12,8 @@ PROFIT=/flare/neutrinoGPU/SBN_PROfit/marks_develop/Elephant_Vanishes/build/bin/P
 SELECTIONS="GUMP MAPLEMP"
 DETS="sbnd icarus2 icarus4"
 VARS=""                                       # default per side, below
-GUMPLE_VARS="slc_vtx_x slc_vtx_y slc_vtx_z mu_chi2_of_mu_cand prot_chi2_of_prot_cand prot_chi2_of_mu_cand mu_chi2_of_prot_cand
-             mu_len"
-SPINE_VARS="reco_vertex_x reco_vertex_y reco_vertex_z reco_leading_muon_muon_softmax reco_leading_proton_proton_softmax
-            reco_leading_muon_primary_softmax reco_leading_proton_primary_softmax reco_leading_muon_length"
+GUMPLE_VARS="del_p mu_chi2_of_mu_cand prot_chi2_of_prot_cand"
+SPINE_VARS="reco_pn reco_leading_muon_muon_softmax reco_leading_proton_proton_softmax"
 SAMPLE=sideband
 MODE=abs
 TAG=""
@@ -41,8 +39,9 @@ Usage: $(basename "$0") [options]
   --dets "D ..."      sbnd / icarus2 / icarus4 ("$DETS")
   --vars "V ..."      variables (branches of the trees). Defaults and known binnings:
                       gumple: "$GUMPLE_VARS"
-                        also mu_end_x/y/z, p_end_x/y/z, mu_len (SBND), del_Tp, del_p, p_ke, n_pfp, nu_E_calo
+                        also slc_vtx_x/y/z, mu_end_x/y/z, p_end_x/y/z, prot_chi2_of_mu_cand, mu_chi2_of_prot_cand, mu_len, del_Tp, p_ke, n_pfp, nu_E_calo
                       spine:  "$(echo $SPINE_VARS)"
+                        also reco_vertex_x/y/z, reco_leading_muon_end_x/z, the primary scores, reco_leading_muon_length
   --mode M            abs, shapeonly or both ($MODE); blinded detectors get shape-only plots only
   --blind-norm "D ..."   also blind the normalisation of these detectors (blinded: "$BLIND")
   --unblind-norm "D ..." show the absolute normalisation of these detectors (only once it may be unblinded)
@@ -154,6 +153,7 @@ declare -A SPINE_COMMON=(
     [reco_leading_proton_proton_softmax]='<bins unit ="Reco Proton Score" min="0.4" max="1.0" nbins="20"/>'
     [reco_leading_muon_primary_softmax]='<bins unit ="Reco Muon Primary Score" min="0.8" max="1.0" nbins="20"/>'
     [reco_leading_proton_primary_softmax]='<bins unit ="Reco Proton Primary Score" min="0.1" max="1.0" nbins="20"/>'
+    [reco_pn]='<bins unit ="Missing momentum dp [MeV/c]" min="0" max="1000" nbins="20"/>'
     [reco_leading_muon_length]='<bins unit ="Muon length [cm]" min="40" max="400" nbins="18"/>'
     [reco_proton_multiplicity]='<bins unit ="Reco proton multiplicity" min="0.5" max="5.5" nbins="5"/>'
 )

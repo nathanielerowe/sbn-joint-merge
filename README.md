@@ -62,19 +62,18 @@ the Data/MC templates read, MC and on-beam data, so every entry gets its overlap
 
 ```
 REPO=/path/to/sbn-joint-merge
-SB=/flare/neutrinoGPU/SBN_PROfit/sBruce/Nov17/sbn-rewgted-28     # rendered DataMC templates + sBruce files
 mkdir -p /flare/neutrinoGPU/SBN_PROfit/datamc_work && cd /flare/neutrinoGPU/SBN_PROfit/datamc_work
 
-# Gumple-only, and SPINE-only from templates generated from the SPINE analysis XML
-bash $REPO/datamc/run_datamc_sidebands.sh --templates $SB --sbruce-dir $SB --spine-sideband
+# Gumple-only and full Gumple from the templates in datamc/templates/ (ANL paths); SPINE-only and
+# full SPINE from templates generated from the SPINE analysis XML
+bash $REPO/datamc/run_datamc_sidebands.sh --spine-sideband
 #   (--resume on reruns reuses the copies; -h lists all options)
 
 # plots (PROfit; -h lists variables, binnings, modes); output in ./sideband_plots
-bash $REPO/datamc/plot_datamc_sidebands.sh --side gumple --mode both -j 8 --threads 8
-bash $REPO/datamc/plot_datamc_sidebands.sh --side spine  --mode both -j 8 --threads 8
-
-# all PDFs of a directory in one file
-bash $REPO/datamc/combine_pdfs.sh sideband_plots
+bash $REPO/datamc/plot_datamc_sidebands.sh --side gumple --sample sideband --mode both -j 8 --threads 8
+bash $REPO/datamc/plot_datamc_sidebands.sh --side gumple --sample all      --mode both -j 8 --threads 8
+bash $REPO/datamc/plot_datamc_sidebands.sh --side spine  --sample sideband --mode both -j 8 --threads 8
+bash $REPO/datamc/plot_datamc_sidebands.sh --side spine  --sample all      --mode both -j 8 --threads 8
 ```
 
 | file | role |
@@ -82,18 +81,19 @@ bash $REPO/datamc/combine_pdfs.sh sideband_plots
 | `run_datamc_sidebands.sh` | the driver: merge inputs, the merge (`--write gumple`, or `both` with a SPINE side), the sideband templates |
 | `make_datamc_merge_inputs.py` | merge inputs from the Gumple DataMC templates and the SPINE XML, incl. SPINE's on-beam data |
 | `make_spine_datamc_templates.py` | SPINE Data/MC templates per run, generated from the SPINE analysis XML |
-| `make_sideband_templates.py` | sideband versions of templates: merged files, `<tree>_ovl` friend, veto on every branch |
+| `make_sideband_templates.py` | sideband versions of templates: merged files, `<tree>_ovl` friend, veto on every branch; `--no-veto`: the full selection |
 | `plot_datamc_sidebands.sh` | the plotting loop around PROfit (each variable processed once, both modes from PROfit's cache) |
-| `combine_pdfs.sh` | merges the plot PDFs of a directory (pypdf, qpdf, pdfunite, gs or pdftk) |
+| `templates/` | the Gumple DataMC templates (GUMP, MAPLEMP; SBND, ICARUS Run 2 and 4) with ANL paths: see `templates/README.md` |
 
 - **Vetoes:** Gumple-only is `weight_2="(ovl_spine == 0) * (ovl_gump != 0)"`, SPINE-only is
   `"(ovl_gump == 0) * (ovl_spine != 0)"`. The second factor keeps only entries the merge actually
   tested, so templates with looser cuts than the merge's selection cannot count untested entries as
   non-overlapping.
-- **Detector systematics** of the sidebands are the full-selection responses (Gumple DetVar with
-  `include_only_weights="1"`; SPINE histogram ratios), applied to the sideband events. The generated
-  SPINE templates leave SPINE's histogram detector systematics out: they are binned in the analysis
-  variable and would be wrong for other plotted variables.
+- **Detector systematics** are kept, as in the combined-fit XMLs: the responses come from each
+  analysis's full selection, so for the sidebands (whose events are not a random subset of the selection)
+  they are an approximation, the same one `_gumplemain` / `_spinemain` make for the vetoed analysis. They
+  only hold in variables the responses exist for: Gumple's DetVar samples work for any variable, SPINE's
+  histograms only for their own. `--no-detsys` removes them.
 - **POT:** each generated SPINE template's detector POT is SPINE's own data exposure, read from its data
   file (`--spine-pot` overrides). The data enters unscaled and the MC is scaled to it.
 - **Blinding:** the ICARUS normalisation is blinded by default: `plot_datamc_sidebands.sh` makes only

@@ -12,9 +12,7 @@ HERE=$(dirname "$(readlink -f "$0")")
 BASE=/flare/neutrinoGPU/SBN_PROfit
 
 ### ---- defaults (override with the options below)
-TEMPLATES_DIR=""                                   # required
-SBRUCE_DIR=""                                      # required
-FERMILAB_PREFIX=/exp/sbnd/data/users/nrowe/sbn-rewgted-28
+TEMPLATES_DIR=$HERE/templates                      # the Gumple DataMC templates in the repository (ANL paths)
 SPINE_XML=$BASE/debug/joint/spine_icarus_combined.xml
 SPINE_DATA_TREE=selected
 MERGE_DIR=""                                       # default: this directory, ../merge or .., whichever has the merge
@@ -24,6 +22,7 @@ OUT_GUMPLE=$BASE/datamc_gumple_only
 OUT_GUMPLE_ALL=$BASE/datamc_gumple_all
 SPINE_TEMPLATES_DIR=""
 SPINE_GEN=0
+NO_DETSYS=""
 SPINE_POTS=()
 SPINE_SYST=weights
 SPINE_EXTRA_MAPS=()
@@ -37,16 +36,12 @@ MERGE_ARGS=()
 
 usage() {
 cat <<EOF
-Usage: $(basename "$0") --templates DIR --sbruce-dir DIR [options] [-- extra merge options]
+Usage: $(basename "$0") [options] [-- extra merge options]
 
-Required:
-  --templates DIR        rendered DataMC templates on Aurora (rend_it_all.sh output): DIR/<SEL>/*bash*_<SEL>.xml,
-                         i.e. {sbnd,icarus2,icarus4}_bash_rwt_<SEL>.xml and the *data*_bash_<SEL>.xml files
-  --sbruce-dir DIR       Aurora copy of $FERMILAB_PREFIX
-                         (holds GUMP/, MAPLEMP/ with the *_sbruce.root files the templates read)
 Options (default):
-  --fermilab-prefix P    the templates' file prefix to replace by --sbruce-dir ($FERMILAB_PREFIX)
-  --path-map OLD=NEW     an additional path rewrite; repeatable
+  --templates DIR        Gumple DataMC templates: DIR/<SEL>/*bash*_<SEL>.xml, with ANL (Aurora) file paths
+                         ($TEMPLATES_DIR)
+  --path-map OLD=NEW     rewrite file paths in the templates starting with OLD; repeatable (none)
   --spine-xml FILE       SPINE's analysis XML ($SPINE_XML)
   --spine-data-tree NAME tree inside SPINE's events/*bnblight*/ data directories ($SPINE_DATA_TREE)
   --merge-dir DIR        make_overlap_friends.py, ovl_tool.cxx, merge_config.json
@@ -58,6 +53,8 @@ Options (default):
   --spine-sideband       SPINE-only sideband from templates GENERATED from --spine-xml (the XML the merge
                          takes SPINE's selection from): per run, like the Gumple ones, in DIR/templates/ of
                          --out-spine; their SPINE-only versions in --out-spine/SPINE/<run>/
+  --no-detsys            remove the detector systematics from the Data/MC templates (kept by default, as in
+                         the fit XMLs: full-selection responses, an approximation for the sidebands)
   --spine-systematics S  systematics in the generated SPINE templates: weights (flux/xsec/norm/MC stat,
                          default) or none (CV only: much faster plots, no error band)
   --spine-pot RUN=POT    detector (= data) POT of a generated SPINE run template, e.g. sbnd_run1=4.5e18;
@@ -82,8 +79,6 @@ need() { [ $# -ge 2 ] && [ -n "$2" ] || { echo "ERROR: $1 needs a value" >&2; ex
 while [ $# -gt 0 ]; do
     case "$1" in
         --templates)       need "$@"; TEMPLATES_DIR=$2; shift 2 ;;
-        --sbruce-dir)      need "$@"; SBRUCE_DIR=$2; shift 2 ;;
-        --fermilab-prefix) need "$@"; FERMILAB_PREFIX=$2; shift 2 ;;
         --path-map)        need "$@"; EXTRA_MAPS+=(--path-map "$2"); shift 2 ;;
         --spine-xml)       need "$@"; SPINE_XML=$2; shift 2 ;;
         --spine-data-tree) need "$@"; SPINE_DATA_TREE=$2; shift 2 ;;
@@ -94,6 +89,7 @@ while [ $# -gt 0 ]; do
         --out-gumple-all)  need "$@"; OUT_GUMPLE_ALL=$2; shift 2 ;;
         --spine-templates) need "$@"; SPINE_TEMPLATES_DIR=$2; shift 2 ;;
         --spine-sideband)  SPINE_GEN=1; shift ;;
+        --no-detsys)       NO_DETSYS=--no-detsys; shift ;;
         --spine-pot)       need "$@"; SPINE_POTS+=(--pot "$2"); shift 2 ;;
         --spine-systematics) need "$@"; SPINE_SYST=$2; shift 2 ;;
         --out-spine)       need "$@"; OUT_SPINE=$2; shift 2 ;;
@@ -108,10 +104,6 @@ while [ $# -gt 0 ]; do
         *)                 echo "ERROR: unknown option $1 (see -h)" >&2; exit 2 ;;
     esac
 done
-missing=()
-[ -n "$TEMPLATES_DIR" ] || missing+=(--templates)
-[ -n "$SBRUCE_DIR" ] || missing+=(--sbruce-dir)
-if [ ${#missing[@]} -gt 0 ]; then echo "ERROR: missing ${missing[*]} (see -h)" >&2; exit 2; fi
 if [ -z "$MERGE_DIR" ]; then                       # first of: this directory, ../merge, .. that has the merge
     for d in "$HERE" "$HERE/../merge" "$HERE/.."; do
         if [ -f "$d/make_overlap_friends.py" ]; then MERGE_DIR=$(readlink -f "$d"); break; fi
@@ -129,10 +121,10 @@ if ! python3 "$MERGE_DIR/make_overlap_friends.py" -h 2>/dev/null | grep -q -- "-
     echo "       with the current ones (merge/ in sbn_merge_tools.tar.gz)" >&2
     exit 2
 fi
-for d in "$TEMPLATES_DIR" "$SBRUCE_DIR"; do
+for d in "$TEMPLATES_DIR"; do
     [ -d "$d" ] || { echo "ERROR: directory $d not found" >&2; exit 2; }
 done
-MAPS=(--path-map "$FERMILAB_PREFIX=$SBRUCE_DIR" ${EXTRA_MAPS[@]+"${EXTRA_MAPS[@]}"})
+MAPS=(${EXTRA_MAPS[@]+"${EXTRA_MAPS[@]}"})
 
 shopt -s nullglob
 TEMPLATES=()
@@ -140,7 +132,7 @@ TEMPLATES=()
 ### icarus_data2_bash_<SEL>.xml, icarus4_bash_rwt_<SEL>.xml, icarus4_data_bash_<SEL>.xml), not the other
 ### rendered XMLs that share the directory
 for s in $SELECTIONS; do TEMPLATES+=( "$TEMPLATES_DIR/$s"/*bash*_"$s".xml ); done
-[ ${#TEMPLATES[@]} -gt 0 ] || { echo "ERROR: no *bash*_<SEL>.xml DataMC templates under $TEMPLATES_DIR/{${SELECTIONS// /,}}/" >&2; exit 2; }
+[ ${#TEMPLATES[@]} -gt 0 ] || { echo "ERROR: no *bash*_<SEL>.xml DataMC templates under $TEMPLATES_DIR/{${SELECTIONS// /,}}/ (see datamc/templates/README.md)" >&2; exit 2; }
 for t in "${TEMPLATES[@]}"; do echo "  template: ${t#$TEMPLATES_DIR/}"; done
 echo "${#TEMPLATES[@]} Gumple templates ($SELECTIONS)"
 WRITE=gumple
@@ -159,7 +151,7 @@ if [ -n "$SPINE_TEMPLATES_DIR" ]; then
 fi
 
 python3 "$HERE/make_datamc_merge_inputs.py" --templates "${TEMPLATES[@]}" --spine-xml "$SPINE_XML" \
-    --config "$CONFIG" "${MAPS[@]}" --spine-data-tree "$SPINE_DATA_TREE"
+    --config "$CONFIG" ${MAPS[@]+"${MAPS[@]}"} --spine-data-tree "$SPINE_DATA_TREE"
 
 python3 "$MERGE_DIR/make_overlap_friends.py" --gumple gumple_datamc_merge.xml --spine spine_datamc_merge.xml \
     --config merge_config_datamc.json --gumple-out-base "$MERGED/gumple" --spine-out-base "$MERGED/spine" \
@@ -169,12 +161,12 @@ python3 "$MERGE_DIR/make_overlap_friends.py" --gumple gumple_datamc_merge.xml --
 for veto in "" --no-veto; do
     out=$OUT_GUMPLE; [ -n "$veto" ] && out=$OUT_GUMPLE_ALL
     python3 "$HERE/make_sideband_templates.py" --templates "${TEMPLATES[@]}" --manifest merge_manifest_datamc.json \
-        --out "$out" "${MAPS[@]}" $veto
+        --out "$out" ${MAPS[@]+"${MAPS[@]}"} $veto $NO_DETSYS
     if [ -n "$SPINE_TEMPLATES_DIR" ]; then
         out=$OUT_SPINE; [ -n "$veto" ] && out=$OUT_SPINE_ALL
         python3 "$HERE/make_sideband_templates.py" --side spine --templates "${SPINE_TEMPLATES[@]}" \
             --manifest merge_manifest_datamc.json --out "$out" ${SPINE_EXTRA_MAPS[@]+"${SPINE_EXTRA_MAPS[@]}"} \
-            ${SPINE_EXTRA_TREES[@]+"${SPINE_EXTRA_TREES[@]}"} $veto
+            ${SPINE_EXTRA_TREES[@]+"${SPINE_EXTRA_TREES[@]}"} $veto $NO_DETSYS
     fi
 done
 echo "done: Gumple-only $OUT_GUMPLE/<SEL>/, full Gumple $OUT_GUMPLE_ALL/<SEL>/"
